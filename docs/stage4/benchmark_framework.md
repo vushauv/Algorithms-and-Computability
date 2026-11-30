@@ -245,7 +245,7 @@ $I$ is the number of sets per file, $R$ the runs per set. "All three" means
 | E3b | `dp` | `target`, $T = 10^7$ | $n = 2, 5, 10, 20, 50, 100, 300, 1000, 3000, 10^4, 3 \cdot 10^4, 10^5$ | all three | 5 × 3 |
 | E4 | `kk` | `random`, $D = 25$ | $n = 2, 3, \ldots, 10, 15, 20, 30, 50, 75, 100, 150, 200, 300, 500, 10^3, 3 \cdot 10^3, \ldots, 10^6$ | all three | 20 × 3 |
 | E5 | `dp`, `mitm` on the same files | `target` | $n = 24, 28, \ldots, 44$ × $T = 10^5, 10^6, 10^7, 10^8, 10^9$ | `boost` | 5 × 3 |
-| E7 | `solve` | `random` $D = 25$; `small` $M = 1000$ | $n = 2, 5, 10, 20, 50, 100, 200, 500, 1000$ | `boost` | 20 × 3 |
+| E7 | `solve` | `random` $D = 25$; `small` $M = 1000$ | $n = 2, 5, 10, 20, 30, 40, 44, 45, 50, 100, 200, 500, 1000$ | `boost` | 20 × 3 |
 
 ### 4.2 Comparison of the arithmetics (same files)
 

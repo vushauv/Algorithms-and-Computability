@@ -194,9 +194,12 @@ inline const std::vector<Experiment> kExperiments = [] {
     result.push_back({"E6", Algorithm::KarmarkarKarp, std::move(e6), kBoostOnly, 1, {}});
 
     std::vector<ExperimentFile> e7;
+    // 30 to 45: around N_MITM = 44, where meet in the middle makes SOLVE slowest.
     for (std::size_t n : {std::size_t{2}, std::size_t{5}, std::size_t{10},
-                          std::size_t{20}, std::size_t{50}, std::size_t{100},
-                          std::size_t{200}, std::size_t{500}, std::size_t{1000}}) {
+                          std::size_t{20}, std::size_t{30}, std::size_t{40},
+                          std::size_t{44}, std::size_t{45}, std::size_t{50},
+                          std::size_t{100}, std::size_t{200}, std::size_t{500},
+                          std::size_t{1000}}) {
         e7.push_back(random_file("random_n" + std::to_string(n) + ".txt", n, 25, 20));
         e7.push_back(small_file("small_n" + std::to_string(n) + "_M1000.txt", n, 1000, 20));
     }
