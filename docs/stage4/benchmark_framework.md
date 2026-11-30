@@ -53,7 +53,8 @@ Running it twice, or on another system, gives the same files byte for byte.
   to the implementation, so GCC (Linux), MinGW and other compilers could
   give different files. Write the few needed helpers by hand: a number
   below $m$ by rejection (draw $x$, retry while
-  $x \ge m \lfloor 2^{64}/m floor$, return $x mod m$), and a
+  $x \ge m \lfloor 2^{64}/m 
+floor$, return $x mod m$), and a
   Fisher-Yates shuffle with it.
 - **Seed:** one constant, `kSeed = 20261204`. Each file has its own engine,
   seeded with a hash of `kSeed`, the experiment and the file name (FNV-1a
@@ -251,8 +252,8 @@ $I$ is the number of sets per file, $R$ the runs per set. "All three" means
 | Id | Algorithm | Fixed | Varied | Arithmetics | $I$ × $R$ |
 | --- | --- | --- | --- | --- | --- |
 | A1 | `kk` | `random`, $n = 10^4$ | $D = 1, 5, 10, 19, 20, 25, 30, 36, 38, 50, 100, 300, 1000, 3000, 10^4$ | all three | 5 × 3 |
-| A2 | `mitm` | `random`, $n = 30$ | the same $D$ | all three | 5 × 3 |
-| A3 | `bf` | `random`, $n = 20$ | the same $D$ | all three | 5 × 3 |
+| A2 | `mitm` | `trap`, $n = 30$ | the same $D$ | all three | 5 × 3 |
+| A3 | `bf` | `trap`, $n = 20$ | the same $D$ | all three | 5 × 3 |
 | A4 | `kk`, `mitm` (as A1, A2) | $D = 25$ and $D = 1000$ | base of `own`: $2, 3, 10, 16, 2^8, 10^4, 2^{16}, 10^9, 2^{32}$ | `own`; `boost` and `native` as reference | 5 × 3 |
 
 How the graphs look: A1 to A3 plot time against $D$ (log axes), one curve
