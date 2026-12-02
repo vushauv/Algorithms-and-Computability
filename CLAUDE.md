@@ -40,7 +40,7 @@ The report is split into one file per section in `docs/stage2/`, numbered in rea
 
 **All sections (1 to 7) are reviewed and frozen. Do not edit them unless asked.** If the implementation shows that the report is wrong, tell the user; fixes go in Stage 4.
 
-**The Stage 4 report is a combined document in `docs/stage4/`** (branch `docs/stage4-report`): edited copies of Sections 1 to 6 of Stage 2, new Sections 7 to 11 (program, method, results, parameters, conclusions) and the references as Section 12. Build it with `make` in `docs/stage4/` (it reuses `docs/stage2/tex/`). `docs/stage2/` stays unchanged. **Before you review or edit the combined report, read `docs/stage4/CHANGES_FROM_STAGE2.md`**: it lists every difference from the Stage 2 text and the reason, so do not compare the two reports again by hand. When you change a file in `docs/stage4/` that has a Stage 2 original, update that list in the same commit.
+**The Stage 4 report is a combined document in `docs/stage4/`** (branch `docs/stage4-report`): edited copies of Sections 1 to 6 of Stage 2, new Sections 7 to 11 (program, method, results, parameters, conclusions) and the references as Section 12. Build it with `make` in `docs/stage4/` (it reuses `docs/stage2/tex/`). `docs/stage2/` stays unchanged. To see what changed compared with Stage 2 and why, read `docs/stage4/CHANGES_FROM_STAGE2.md`: it lists every difference and the reason. It helps a reviewer find the changed places quickly, and it is the base for documenting the changes to the lecturer. Keep it up to date: if you change a file in `docs/stage4/` that has a Stage 2 original, update its entry in the same commit.
 
 ### Review workflow (since Oct 29, 2026, for documents and code)
 
