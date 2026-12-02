@@ -1,0 +1,13 @@
+## 11. Conclusions
+
+- **The analysis holds.** The measured times follow the bounds of Sections 2 to 5: brute force doubles its time with every element, meet in the middle with every two elements, dynamic programming grows linearly in $T$ and in $n$, and Karmarkar-Karp grows almost linearly in $n$ (a little faster than $n \log n$ from $10^5$ to $10^6$ numbers). The three arithmetics do not change the shape of the curves.
+- **Practical ranges.** On the machines used, brute force handles about $30$ elements in $10$ s, meet in the middle $44$ to $46$ elements in $4$ to $9$ s, dynamic programming a work $n \cdot T$ of $10^{11}$ in $12$ s, and Karmarkar-Karp $10^6$ numbers in $3.7$ s. These ranges are the parameters of the final algorithm (Section 10).
+- **Choice of the exact algorithm.** Dynamic programming is faster than meet in the middle for $T < \kappa \cdot 2^{n/2}$ with $\kappa \approx 100$ in the library arithmetic. The estimate of the analysis, $\kappa = 64$, is of the right order, and a constant of $32$ would choose the slower algorithm in part of the range. The constant depends on the arithmetic.
+- **Quality of the approximation.** The discrepancy of Karmarkar-Karp falls from about $10^{23}$ for $4$ numbers of $25$ digits to $1$ for $10^4$ numbers. It misses balanced partitions of sets of numbers of three digits mostly for $n$ between $6$ and $30$ (up to $76\%$ of the sets at $n = 15$) and in none of the sets from $n = 50$ on. This is where the exact algorithms add to it.
+- **Cost of the arithmetics.** The native type is the fastest, by a factor of $2$ for Karmarkar-Karp and meet in the middle on short numbers and $10$ for brute force, but it ends at numbers of $38$ digits. The library type has no limit and its time grows linearly with the length of the numbers. Our own type is slower, by a factor of $3$ to $20$ at $10^4$ digits, and its speed depends strongly on the base: the largest base, $2^{32}$, is the fastest, and $B = 2$ is $17$ times slower for meet in the middle on numbers of $1000$ digits.
+- **Limits of the experiments.**
+  - The memory of the algorithms was not measured, only estimated.
+  - The measurements come from two machines, and a series is not compared with a series from the other machine.
+  - A point is the slowest set of a file; the average over the sets can be computed from the data files, but is not plotted.
+  - E5 compares the exact algorithms in the library arithmetic only.
+  - The jump of the library arithmetic at $38$ digits (A2) and the growth of the time per unit of $T$ in dynamic programming are not explained; the possible causes named in Section 9 are not verified.
