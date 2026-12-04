@@ -1,0 +1,8 @@
+## 12. References
+
+- M. Fischetti and S. Martello, "Worst-case analysis of the differencing method for the partition problem", *Mathematical Programming* 37(1), 117–120, 1987. doi:10.1007/BF02591687. Cited in Section 5.5 for the worst-case ratio $7/6$ of the differencing method.
+- M. R. Garey and D. S. Johnson, *Computers and Intractability: A Guide to the Theory of NP-Completeness*, W. H. Freeman, 1979. ISBN 0-7167-1045-5. Cited in Sections 1.1 and 1.3 for pseudo-polynomial algorithms and strong NP-completeness (Section 4.2 of the book).
+- E. Horowitz and S. Sahni, "Computing partitions with applications to the knapsack problem", *Journal of the ACM* 21(2), 277–292, 1974. doi:10.1145/321812.321823. Cited in Sections 1.1 and 3 as the origin of meet in the middle.
+- N. Karmarkar and R. M. Karp, "The differencing method of set partitioning", Technical Report UCB/CSD-83-113, Computer Science Division, University of California, Berkeley, 1983. https://www2.eecs.berkeley.edu/Pubs/TechRpts/1983/6353.html. Cited in Sections 1.1 and 5 as the origin of the differencing method.
+- R. M. Karp, "Reducibility among combinatorial problems", in R. E. Miller and J. W. Thatcher (eds.), *Complexity of Computer Computations*, Plenum Press, 85–103, 1972. doi:10.1007/978-1-4684-2001-2_9. Cited in Sections 1.1 and 1.3 for the NP-completeness of PARTITION.
+- B. Yakir, "The differencing algorithm LDM for partitioning: a proof of a conjecture of Karmarkar and Karp", *Mathematics of Operations Research* 21(1), 85–99, 1996. doi:10.1287/moor.21.1.85. Cited in Sections 1.1 and 5.5 for the expected discrepancy $n^{-\Theta(\log n)}$ on i.i.d. uniform items.
