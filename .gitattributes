@@ -6,3 +6,5 @@ raw_regulations/AaClab*.txt -text
 *.exe binary
 # Read in Notepad on the lab machines.
 deliverable/readme.txt eol=crlf
+# The final package is a copy made by make deliverable-final; kept byte for byte.
+deliverable_final/** -text

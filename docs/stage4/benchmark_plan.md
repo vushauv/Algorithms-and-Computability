@@ -1,5 +1,10 @@
 # Stage 4: benchmark plan
 
+**This is the plan of November 2026, kept for the record.** The experiments
+as they were built and measured are in `benchmark_framework.md` and in
+Sections 8 and 9 of the report; the families, ranges, numbers of sets and
+the trial timings below are not those of the final data.
+
 What we will measure for Stage 4 (due Dec 4, 2026), how, and which graphs go
 into the report. The ranges below were checked with one
 trial run of every experiment on the current program (section 6).

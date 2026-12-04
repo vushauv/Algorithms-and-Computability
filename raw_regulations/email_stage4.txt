@@ -1,0 +1,12 @@
+Dear All,
+
+The fourth stage of the laboratory assignment is approaching.
+
+Please submit a document that includes:
+
+    the time performance characteristics of the algorithms under consideration — specifically, the (likely average) execution time for tasks (sets of numbers) of a given size, covering as wide a range of sizes as possible (from a few up to a dozen or several dozen for the exact algorithm; from a few up to several dozen, a hundred, or two hundred, etc., for the approximation algorithm),
+    detailed information on how these time performance characteristics were derived, sufficient to allow for the replication of the calculations performed and the results obtained.
+
+Where possible, please combine the solutions for the second and fourth stages.
+
+Władysław Homenda

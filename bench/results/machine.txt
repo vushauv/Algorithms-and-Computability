@@ -1,24 +1,32 @@
-system: Windows
-os: Microsoft Windows 11 Home (10.0.26300)
-cpu: 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
-cores: 4
-memory: 11.7 GiB (12,594,225,152 bytes)
-threads: 8
-compiler: 13.2.0
-date: 2026-11-25T17:51:16Z
+The machine of the measurements in bench/results/*.tsv (all of Dec 4, 2026).
+The first four lines are what bench writes; the others were added by hand
+(lscpu, free -h, /etc/os-release, uname -r, g++ --version, ldd --version).
+Note: a run of bench overwrites this file with its four lines.
 
-A2, A3 and A4 were measured again on a second machine, with the trap sets:
 system: Linux
-os: Ubuntu 24.04.5 LTS
-cpu: 13th Gen Intel(R) Core(TM) i7-1355U
-cores: 10
-memory: 15 GiB
 threads: 12
 compiler: 13.3.0
-date: 2026-11-30T15:10:24Z
-note: built from the working tree of the commit after 05ce0d7 (the hash in the three files), before the change of the sets was committed
+date: 2026-12-04T12:59:49Z
 
-E7 was measured again on the same second machine (Linux, as above), with n = 30, 40, 44 and 45 added:
-compiler: 13.3.0
-date: 2026-11-30T15:43:26Z
-note: built from the working tree of cfbe1fa (the hash in the file) with the new sizes of E7 in bench/experiments.hpp, not yet committed
+computer: one laptop for all experiments
+processor: 13th Gen Intel Core i7-1355U, 10 cores, 12 threads
+           2 performance cores (2 threads each, up to 5.0 GHz)
+           8 efficient cores (1 thread each, up to 3.7 GHz)
+caches: L1d 48 KiB and L2 1.3 MiB per core (352 KiB and 6.5 MiB in all),
+        L3 12 MiB, shared
+memory: 15 GiB (MemTotal 16025444 kB), swap 2 GiB
+system: Ubuntu 24.04.5 LTS, kernel 7.0.0-42-generic, glibc 2.39
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+flags: -std=c++20 -O2 -Wall -Wextra -Wpedantic
+threads used: 1 (the program is single-threaded; bench is not pinned to a core)
+
+commits in the headers of the result files:
+  E6: 3780993    E3a, E3b: 4222111    E1, E2, E5: 10fd99e
+  A1 to A4, E4: 36eccc3    E7: 69a5a4f
+  Up to 36eccc3 src/ did not change; 69a5a4f changed the rule of SOLVE
+  (T/64 instead of T/32) and the default of --w-dp, which only E7 uses.
+  bench/bench.cpp changed only in the time limit (300 s to 30 s, a file over
+  it is left out whole) and bench/experiments.hpp in the number of sets of
+  E1, E2, E3b and E7, in the targets of E5 and in the rule that E5 and E7 go
+  on after a file over the limit. Every result file has the settings of its
+  experiment as they are in bench/experiments.hpp now.

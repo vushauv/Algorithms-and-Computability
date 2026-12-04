@@ -36,7 +36,10 @@
 namespace {
 
 constexpr double kMinimumTimedSeconds = 0.010;
-constexpr double kOverLimitSeconds = 300.0;
+// Budget of one file in one arithmetic, all its sets and repetitions together.
+// A file that does not finish within it is left out whole, and so are the
+// larger files of the experiment in that arithmetic.
+constexpr double kOverLimitSeconds = 30.0;
 
 struct Baseline {
     Verdict answer = Verdict::No;
@@ -253,11 +256,13 @@ template <class V>
 double run_typed(const Experiment& experiment, const ExperimentFile& file,
                  Arithmetic arithmetic, std::uint64_t base,
                  const std::vector<Algorithm>& algorithms,
-                 std::ofstream& out,
+                 std::ofstream& file_out,
                  std::map<std::pair<std::string, std::size_t>, Baseline>& baselines,
                  bool& over_limit_seen) {
     if (arithmetic == Arithmetic::Own) BigUint::set_base(base);
 
+    // The rows are kept here and written only if the whole file fits the budget.
+    std::ostringstream out;
     const std::string path = "inputs/" + experiment.name + "/" + file.name;
     std::vector<Algorithm> file_algorithms;
     for (const Algorithm algorithm : algorithms) {
@@ -280,6 +285,7 @@ double run_typed(const Experiment& experiment, const ExperimentFile& file,
                            "NA", "NA", "NA", "NA", "NA", "NA", "NA",
                            "NA", "NA", "NA", "unsupported") << '\n';
             }
+            file_out << out.str();
             return 0.0;
         }
         throw std::runtime_error("cannot read " + path + ": " + error.what());
@@ -418,6 +424,14 @@ double run_typed(const Experiment& experiment, const ExperimentFile& file,
             if (over_limit_seen) break;
         }
     }
+    if (over_limit_seen) {
+        file_out << "# over the limit of " << kOverLimitSeconds << " s, left out: "
+                 << arithmetic_name(arithmetic)
+                 << (base == 0 ? "" : " base " + std::to_string(base))
+                 << " " << file.name << '\n';
+    } else {
+        file_out << out.str();
+    }
     return std::chrono::duration<double>(std::chrono::steady_clock::now() -
                                          file_start).count();
 }
@@ -484,9 +498,12 @@ int main(int argc, char** argv) {
             for (const ArithmeticRun& run : experiment.arithmetics) {
                 bool over_limit_seen = false;
                 for (const ExperimentFile& file : experiment.files) {
-                    if (over_limit_seen) break;
+                    if (over_limit_seen) {
+                        if (experiment.stop_at_limit) break;
+                        over_limit_seen = false;
+                    }
                     std::cout << experiment.name << " " << arithmetic_name(run.arithmetic)
-                              << " " << file.name << " 0.000 s\n";
+                              << " " << file.name << " ... " << std::flush;
                     std::vector<Algorithm> algorithms =
                         experiment.algorithms.empty()
                             ? std::vector<Algorithm>{experiment.algorithm}
@@ -507,9 +524,9 @@ int main(int argc, char** argv) {
                             out, baselines, over_limit_seen);
                     }
 
-                    std::cout << experiment.name << " " << arithmetic_name(run.arithmetic)
-                              << " " << file.name << " " << std::fixed
-                              << std::setprecision(3) << file_seconds << " s\n";
+                    std::cout << std::fixed
+                              << std::setprecision(3) << file_seconds << " s"
+                              << (over_limit_seen ? " (over the limit, left out)" : "") << "\n";
                     out.flush();
                 }
             }

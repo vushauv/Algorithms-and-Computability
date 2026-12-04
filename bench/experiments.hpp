@@ -37,6 +37,9 @@ struct Experiment {
     std::vector<ArithmeticRun> arithmetics;
     int reps = 0;
     std::vector<Algorithm> algorithms;
+    // False when the files are not ordered by difficulty: a file over the time
+    // limit is left out and the next files are still measured.
+    bool stop_at_limit = true;
 };
 
 namespace experiments {
@@ -107,8 +110,7 @@ inline const std::vector<Experiment> kExperiments = [] {
                                                                28, 29, 30, 31, 32, 33, 34});
     std::vector<ExperimentFile> e1;
     for (std::size_t n : bf_sizes) {
-        e1.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 10));
-        e1.push_back(random_file("random_n" + std::to_string(n) + ".txt", n, 25, 10));
+        e1.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 3));
     }
     result.push_back({"E1", Algorithm::BruteForce, std::move(e1), kAllArithmetics, 3, {}});
 
@@ -116,8 +118,7 @@ inline const std::vector<Experiment> kExperiments = [] {
     for (std::size_t n = 14; n <= 50; ++n) mitm_sizes.push_back(n);
     std::vector<ExperimentFile> e2;
     for (std::size_t n : mitm_sizes) {
-        e2.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 10));
-        e2.push_back(random_file("random_n" + std::to_string(n) + ".txt", n, 25, 10));
+        e2.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 3));
     }
     result.push_back({"E2", Algorithm::MeetInTheMiddle, std::move(e2), kAllArithmetics, 3, {}});
 
@@ -140,7 +141,7 @@ inline const std::vector<Experiment> kExperiments = [] {
                           std::size_t{300}, std::size_t{1000}, std::size_t{3000},
                           std::size_t{10000}, std::size_t{30000}, std::size_t{100000}}) {
         e3b.push_back(target_file("n" + std::to_string(n) + "_T10000000.txt",
-                                  n, 10'000'000, 5));
+                                  n, 10'000'000, 2));
     }
     result.push_back({"E3b", Algorithm::DynamicProgramming, std::move(e3b), kAllArithmetics, 3, {}});
 
@@ -162,8 +163,7 @@ inline const std::vector<Experiment> kExperiments = [] {
     std::vector<ExperimentFile> e5;
     for (std::size_t n = 24; n <= 44; n += 4) {
         for (std::uint64_t target : {std::uint64_t{100'000}, std::uint64_t{1'000'000},
-                                      std::uint64_t{10'000'000}, std::uint64_t{100'000'000},
-                                      std::uint64_t{1'000'000'000}}) {
+                                      std::uint64_t{10'000'000}, std::uint64_t{100'000'000}}) {
             e5.push_back(target_file("n" + std::to_string(n) + "_T" + std::to_string(target) + ".txt",
                                      n, target, 5));
         }
@@ -171,6 +171,7 @@ inline const std::vector<Experiment> kExperiments = [] {
     result.push_back({"E5", Algorithm::DynamicProgramming, std::move(e5), kBoostOnly, 3, {}});
     // E5 is measured as DP and MITM; the bench runner adds the second algorithm.
     result.back().algorithms = {Algorithm::DynamicProgramming, Algorithm::MeetInTheMiddle};
+    result.back().stop_at_limit = false;
 
     std::vector<ExperimentFile> e6;
     for (std::size_t digits : {std::size_t{3}, std::size_t{10}, std::size_t{25}}) {
@@ -200,10 +201,11 @@ inline const std::vector<Experiment> kExperiments = [] {
                           std::size_t{44}, std::size_t{45}, std::size_t{50},
                           std::size_t{100}, std::size_t{200}, std::size_t{500},
                           std::size_t{1000}}) {
-        e7.push_back(random_file("random_n" + std::to_string(n) + ".txt", n, 25, 20));
-        e7.push_back(small_file("small_n" + std::to_string(n) + "_M1000.txt", n, 1000, 20));
+        e7.push_back(random_file("random_n" + std::to_string(n) + ".txt", n, 25, 5));
+        e7.push_back(small_file("small_n" + std::to_string(n) + "_M1000.txt", n, 1000, 5));
     }
     result.push_back({"E7", Algorithm::Solve, std::move(e7), kBoostOnly, 3, {}});
+    result.back().stop_at_limit = false;
 
     const std::vector<std::size_t> digits = {1, 5, 10, 19, 20, 25, 30, 36, 38,
                                               50, 100, 300, 1000, 3000, 10000};

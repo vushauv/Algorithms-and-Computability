@@ -52,3 +52,17 @@ For a repeatable final run:
 
 TSV files are written below `bench/results/`. A line beginning with `#`
 contains metadata. Plot scripts read one row per set and repetition.
+
+One file in one arithmetic may take 30 seconds (all its sets, the warm-up
+calls and the checks). A file over the limit has no rows, only a line
+`# over the limit of 30 s, left out: ...`, and the larger files of the
+experiment are skipped for that arithmetic (E5 and E7 go on with the next
+file).
+
+`bench` overwrites `bench/results/machine.txt` with four lines (system,
+threads, compiler, date); the rest of that file is written by hand, so keep
+a copy before a new run.
+
+The committed data were measured on Dec 4, 2026 on one laptop.
+The files name several commits (`src/` is the same in all).
+`bench/results/machine.txt` has the details.

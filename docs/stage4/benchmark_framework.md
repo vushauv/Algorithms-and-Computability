@@ -31,8 +31,10 @@ of different sizes (`task.md` section 6, "Numbers of any size").
 
 How the framework answers this:
 
-- **Average:** each input file holds several random sets of one size; the
-  time of a size is the mean over its sets.
+- **Average:** each input file holds several sets of one size; the time
+  of a size is the median over its sets of the median of the runs of a set
+  (`bench/plots/README.md`; E7 shows the slowest set). The result files keep
+  one row per run, so the mean can be computed as well.
 - **Repeatable:** the inputs come from a program with a fixed seed and are in
   the course's input format, so they can also be run with `partition` or
   `partition.exe`; the result files record the commit, the compiler and the
@@ -69,7 +71,7 @@ floor$, return $x mod m$), and a
   (files opened in binary mode, so Windows writes no `\r`).
 - **File names:** `inputs/<experiment>/<name>.txt` with the parameters in
   the name, e.g. `E2/trap_n30.txt`, `A1/random_d1000.txt`,
-  `E5/n32_T1e7.txt`.
+  `E5/n32_T10000000.txt`.
 - **Not committed:** `bench/inputs/` goes into `.gitignore`. Files of
   numbers with thousands of digits are large, and the generator recreates
   them in seconds.
@@ -84,7 +86,7 @@ Families of sets (one function each in the generator):
 | `random` | $n$, $D$ | $n$ numbers of exactly $D$ digits (`randrange(10**(D-1), 10**D)`) | usually NO |
 | `trap` | $n$, $D$ | $n - 1$ numbers $4 r_i$ and one $4 r + 2$, the $r_i$, $r$ random of $D$ digits | **NO** with an even sum ($T$ odd, every subset sum even): the worst case of every exact algorithm |
 | `yes` | $n$, $D$ | random numbers of $D$ digits; one number of the first half is replaced so that both halves have the same sum; then shuffled | **YES** |
-| `target` | $n$, $T$ | `trap` with $r_i$ in $0..\lfloor T/(2n) \rfloor$, so that $S/2 \approx T$ | **NO**; for dynamic programming |
+| `target` | $n$, $T$ | `trap` with $r_i$ in $0..\lfloor T/n \rfloor$, so that $S/2 \approx T$ | **NO**; for dynamic programming |
 | `small` | $n$, $M$ | $n$ numbers in $0..M$ (duplicates and zeros) | unknown |
 
 ## 2. The bench program: `bench/bench.cpp`
@@ -127,8 +129,8 @@ The algorithm is called directly: `brute_force<V>`, `meet_in_the_middle<V>`,
 of `cli.hpp`). The program's `--n-mitm`, `--t-dp` and `--w-dp` limits do not
 apply to the single algorithms, since we measure past them; the memory check
 inside meet in the middle and dynamic programming still applies, and an
-exception from it is written as a row with `status` = `out_of_memory`, which
-ends that series.
+exception from it is written as rows with `status` = `out_of_memory`, and
+the run goes on with the next set.
 
 Progress goes to the terminal (one line per file: experiment, arithmetic,
 file, seconds), so a long run can be watched.
@@ -142,8 +144,15 @@ file, seconds), so a long run can be watched.
   repetitions take at least 10 ms; the time of the run is the total divided
   by $k$. Keep the last result (and write it to a `volatile` variable) so
   that the compiler cannot drop the calls.
-- **Warm-up:** one untimed call per set before the timed runs, skipped when
-  that set already took over 1 s.
+- **Warm-up:** one untimed call per set before the timed runs (always, also
+  for the slow sets), whose result is verified too.
+- **Calls of a run:** the number $k$ is found in the first run of a set and
+  kept for its other runs.
+- **A repeated call is a warm call:** the same set is solved again and
+  again, so the caches and the branch predictor are prepared. For calls of
+  microseconds the time can be several times shorter than one call on a
+  new set (native meet in the middle below $n = 25$, Section 9.2 of the
+  report).
 
 ### 2.4 Verification
 
@@ -159,20 +168,33 @@ from a wrong answer:
 
 A failed check stops the program with a message naming the file and the set.
 
-### 2.5 The 5-minute rule
+### 2.5 The 30-second rule
 
-So that a full run stays short: **if one file in one arithmetic takes more
-than 5 minutes in total, the larger files of that experiment are skipped
+So that a full run stays short (about half an hour): **if one file in one
+arithmetic takes more than 30 seconds in total (all its sets and runs), the
+file is left out whole and the larger files of that experiment are skipped
 for that arithmetic**; the other arithmetics and experiments go on. The
-slow file's rows are kept, with `status` = `over_limit`.
+results file gets a comment line naming the file left out, and no rows for
+it, so every time in the results comes from a file measured to the end.
+(Until Dec 4, 2026 the limit was 5 minutes and the rows of the slow file
+were kept.)
 
-A single call cannot be interrupted, so the files of section 4 are chosen
-so that no single call comes near 5 minutes: the last size of every series
-should take at most a minute per call.
+In E5 and E7 the files are not ordered by difficulty (E5 goes through the
+targets for each $n$, E7 is slowest at $n = 44$), so there a file over the
+limit is left out and the next files are still measured.
 
-With this rule, a series that reaches the limit costs at most about 10
-minutes (sizes grow geometrically, so all earlier files together take at
-most as long as the last one). **A full run should take 1 to 3 hours.**
+A single call cannot be interrupted, so the limit is checked between the
+calls and a file can run over it by one call before it is dropped. The 30
+seconds start after the file is read and count everything until its last
+run: the warm-up calls, the calls that find $k$, the verification and the
+decimal conversion of every number of a set (for the column `digits`).
+So the last file of a series has calls of at most $30 / (I (R + 1))$
+seconds, and a file of very long numbers can go over the limit although
+its calls are short (A1 with $D = 10^4$).
+
+With this rule, a series that reaches the limit costs at most about 2
+minutes (sizes grow geometrically, so all earlier files together take
+about as long as the last one). **A full run should take about half an hour.**
 `bench` prints the total time at the end; if it is much longer, thin the
 file lists or use fewer sets per file.
 
@@ -220,7 +242,7 @@ Columns:
 | `answer` | `NO` | `YES`, `NO`, `UNKNOWN` |
 | `d` | `2` | discrepancy of Karmarkar-Karp (`kk`, `solve`), in full; else `NA` |
 | `decided_by` | `NA` | `solve` only: `kk`, `odd`, `dp`, `mitm`, `none` |
-| `status` | `ok` | `ok`, `over_limit`, `out_of_memory`, `unsupported` |
+| `status` | `ok` | `ok`, `out_of_memory`, `unsupported` (a file over the limit has no rows, only a comment line `# over the limit of 30 s, left out: ...`) |
 
 `unsupported` is a file that `native` cannot hold (a number of more than 38
 digits or a sum of $2^{128}$ or more): `read_instances<Native>` rejects the
@@ -239,13 +261,13 @@ $I$ is the number of sets per file, $R$ the runs per set. "All three" means
 
 | Id | Algorithm | Files (family) | Sizes | Arithmetics | $I$ × $R$ |
 | --- | --- | --- | --- | --- | --- |
-| E1 | `bf` | `trap`, `random`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 34$ | all three | 10 × 3 |
-| E2 | `mitm` | `trap`, `random`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 50$ | all three | 10 × 3 |
+| E1 | `bf` | `trap`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 34$ | all three | 3 × 3 |
+| E2 | `mitm` | `trap`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 50$ | all three | 3 × 3 |
 | E3a | `dp` | `target`, $n = 100$ | $T = 10^3, 10^{3.5}, \ldots, 10^9$ | all three | 5 × 3 |
-| E3b | `dp` | `target`, $T = 10^7$ | $n = 2, 5, 10, 20, 50, 100, 300, 1000, 3000, 10^4, 3 \cdot 10^4, 10^5$ | all three | 5 × 3 |
+| E3b | `dp` | `target`, $T = 10^7$ | $n = 2, 5, 10, 20, 50, 100, 300, 1000, 3000, 10^4, 3 \cdot 10^4, 10^5$ | all three | 2 × 3 |
 | E4 | `kk` | `random`, $D = 25$ | $n = 2, 3, \ldots, 10, 15, 20, 30, 50, 75, 100, 150, 200, 300, 500, 10^3, 3 \cdot 10^3, \ldots, 10^6$ | all three | 20 × 3 |
-| E5 | `dp`, `mitm` on the same files | `target` | $n = 24, 28, \ldots, 44$ × $T = 10^5, 10^6, 10^7, 10^8, 10^9$ | `boost` | 5 × 3 |
-| E7 | `solve` | `random` $D = 25$; `small` $M = 1000$ | $n = 2, 5, 10, 20, 30, 40, 44, 45, 50, 100, 200, 500, 1000$ | `boost` | 20 × 3 |
+| E5 | `dp`, `mitm` on the same files | `target` | $n = 24, 28, \ldots, 44$ × $T = 10^5, 10^6, 10^7, 10^8$ | `boost` | 5 × 3 |
+| E7 | `solve` | `random` $D = 25$; `small` $M = 1000$ | $n = 2, 5, 10, 20, 30, 40, 44, 45, 50, 100, 200, 500, 1000$ | `boost` | 5 × 3 |
 
 ### 4.2 Comparison of the arithmetics (same files)
 
@@ -270,8 +292,9 @@ set.
 | --- | --- | --- | --- | --- |
 | E6 | `kk` | `random` $D = 3, 10, 25$; `yes` $D = 3$ | $n = 4, 6, 8, 10, 15, 20, 30, 50, 100, 200, 10^3, 10^4, 10^5$ | 50 × 1, `boost` |
 
-Graphs from the `d` column: the median of $d$ against $n$, and for `yes`
-the share of sets with $d > 0$ (sets where Karmarkar-Karp misses the
+Graphs from the `d` column: the mean of $d$ against $n$ (for large $n$,
+$d$ is 0 or 1 by the parity of the sum, and the median jumps between the
+two), and for `yes` the share of sets with $d > 0$ (sets where Karmarkar-Karp misses the
 balanced partition).
 
 ## 5. Repeating the measurements
@@ -296,6 +319,8 @@ bench.exe           # reads inputs\, writes results\
 - One machine for all final data, plugged in, nothing else running; it is
   described in `results/machine.txt`.
 - The same commit for all data; it is in every result file.
+- The data of Dec 4, 2026 do not keep the second rule: the files name
+  several commits (details in `bench/results/machine.txt`).
 - Any single file can be rerun with the program:
   `partition --algorithm mitm --arithmetic own --base 10 inputs/E2/trap_n30.txt`.
 
@@ -326,7 +351,7 @@ from the committed data; they only draw, they produce no data.
 
 ## 7. Open points
 
-- The machine for the final run (chosen later; `results/machine.txt` records it).
+- The machine for the final run: done, the Linux laptop of `bench/results/machine.txt` (Dec 4, 2026).
 - Peak memory is not measured: one process runs everything, and its peak
   memory is a high-water mark over all files. The graphs compare with the
   report's memory formulas instead. If measured memory is wanted for meet

@@ -20,8 +20,8 @@ installation.
 
 ```sh
 make             # build/linux/partition
-make test        # build and run the tests (from the repository root; about 37 s once built)
-make test-quick  # the same without the slow checks (about 5 s); see tests/README.md
+make test        # build and run the tests (from the repository root; at most 90 s once built)
+make test-quick  # the same without the slow checks (about 15 s); see tests/README.md
 make windows     # static build/windows/partition.exe, needs no DLLs
 make deliverable # the same, copied to deliverable/partition.exe
 make clean
@@ -56,7 +56,7 @@ Karmarkar-Karp partition. These files are not committed (`.gitignore`).
 Options: `--no-color`; `--quiet` (`-q`), nothing on the console but errors and
 warnings, the results file is still saved; `--n-mitm N`, `--t-dp T` and `--w-dp W`, the ranges of
 meet in the middle ($n \le N$, default 44) and dynamic programming ($S/2 \le T$,
-default $3 \cdot 10^8$, and $n \cdot S/2 \le W$, default $10^{12}$, which bounds its
+default $3 \cdot 10^8$, and $n \cdot S/2 \le W$, default $10^{11}$, which bounds its
 time); `--algorithm solve|bf|mitm|dp|kk` to run one algorithm alone;
 `--arithmetic boost|own|native` and `--base B`, the arithmetic of the numbers
 (below). `make test` also runs `tests/cli_test.sh`, which checks the exit codes, the results file
@@ -98,6 +98,10 @@ examples\run_examples.bat
 The sample inputs and their expected results are described in
 `deliverable/examples/readme.txt`.
 
+The final package of Stage 4 is assembled by `make deliverable-final`, which
+rebuilds `deliverable_final/` from scratch with the folders `Doc`, `Exe`,
+`Examples` and `Source`.
+
 ## Stage 4: experiments and report
 
 - **Benchmarks.** `make bench` builds the two C++ executables `generate` and
@@ -105,7 +109,7 @@ The sample inputs and their expected results are described in
   experiment; one experiment alone and the Windows build are described in
   `bench/README.md`, the specification in `docs/stage4/benchmark_framework.md`.
 - **Measurements.** `bench/results/*.tsv`, one file per experiment, with the
-  machines in `bench/results/machine.txt`.
+  machine in `bench/results/machine.txt`.
 - **Graphs.** `bench/plots/*.png`, drawn from the measurements by
   `bench/plots/plot.py` (Python, `bench/plots/README.md`).
 - **Report.** One document for Stages 2 and 4 in `docs/stage4/`, one file per

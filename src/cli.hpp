@@ -16,7 +16,7 @@ inline constexpr std::size_t kDefaultNMitm = 44;
 // About 4 bytes per unit of T (the step table), so 1.2 GB at the default.
 inline constexpr std::uint64_t kDefaultTDp = 300'000'000;
 // Limit on n * T for DP, whose time is about n * T / 64.
-inline constexpr std::uint64_t kDefaultWDp = 1'000'000'000'000;
+inline constexpr std::uint64_t kDefaultWDp = 100'000'000'000;
 
 // Hard cap for meet in the middle: a subset mask has to fit in 64 bits.
 inline constexpr std::size_t kMaxNMitm = 64;
