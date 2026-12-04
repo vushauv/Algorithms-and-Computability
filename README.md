@@ -83,8 +83,10 @@ works on machine words in all of them: its target is at most `--t-dp`.
 ### Demo on Windows (no compiler)
 
 `deliverable/` is the folder to hand over: `partition.exe` (the prebuilt static
-executable, `make deliverable`; it needs only the system DLLs), `readme.txt`
-(the short guide the course asks for) and `examples/`. On the lab machine:
+executable; it needs only the system DLLs), `readme.txt` (the short guide the
+course asks for) and `examples/`. The executable is not committed since
+Dec 4, 2026: build it with `make deliverable` before handing the folder over.
+On the lab machine:
 
 ```bat
 cd deliverable
