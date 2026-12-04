@@ -10,8 +10,9 @@
 bool dp_is_cheaper(std::size_t n, std::uint64_t T) {
     // In floating point: 2^(n/2) is irrational for odd n, and T^2 may overflow.
     const long double t = static_cast<long double>(T);
-    // t/64 words per pass, doubled for the step table.
-    return t / 32 < std::exp2(static_cast<long double>(n) / 2);
+    // kappa = 64: Proposition 4.4 of the report, inside the interval 59 to 87
+    // for which the rule chose the faster algorithm in every measured case.
+    return t / 64 < std::exp2(static_cast<long double>(n) / 2);
 }
 
 template <class V>
