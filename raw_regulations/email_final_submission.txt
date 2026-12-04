@@ -1,0 +1,34 @@
+Dear All,
+
+The deadline for submitting the final version of your laboratory assignment is approaching. For those following the formal project track, please submit the results of the fourth stage and the final version as separate submissions. For those on the individual track, please submit the final version.
+
+The final version must address all requirements:
+
+    those specified in the emails for each stage,
+    any other requirements stated in previous correspondence.
+    You may (and should) incorporate any individual agreements made during the laboratory sessions.
+
+Any updates to the second-stage document must be notified (it concerns the formal path).
+
+Additionally, please specify each team member's contribution to the project.
+
+The final submission should consist of four folders, compressed into a single ZIP file named according to the authors' surnames in alphabetical order (e.g., "Kowalski_Nowak_Sochacki.zip"). Please send your submission via email or provide a link to a file-hosting service. Alternatively, you may contact me via email to arrange for the submission to be delivered on a portable storage device (e.g., a flash drive).
+
+The final version must contain the following folders:
+
+"Doc": Contains documentation files, including the report (PDF), detailed instructions for compiling and running the program (PDF or TXT), and PDF copies of any research papers or articles that served as the basis for your solution. The report should be a self-contained document; for instance, if you have implemented an algorithm from a published paper, the report must include a summary that allows the reader to understand the solution (in addition to including the original paper as a PDF).
+
+"Source": Contains the program source code, along with a project file that enables compilation or the building of an executable version.
+
+"Exe": Contains the program and any other files required to perform the computations (e.g., libraries). The program may be provided as separate executable files for each task.
+
+"Examples": Contains sample input data. I will confirm receipt of your solutions via email.
+
+I will accept any solutions that align with common sense.
+
+I will notify you via email upon receiving the final solution and again once your work has been reviewed and graded. Should I require assistance with the grading process, or if you wish to contest a grade, we will arrange a meeting in the laboratory.
+
+I encourage you to submit your final version ahead of time.
+If the final version is submitted late, the grade may not be available until January.
+
+Władysław Homenda
