@@ -10,9 +10,9 @@ This file is a review aid. It is not part of the report and the `Makefile` does 
 
 ### `00_title.md` (new title and abstract)
 
-- **What:** the title is now "The Partition Problem: Algorithms, Program and Experiments"; the abstract keeps the description of the four algorithms and adds the implementation and the main experimental findings.
+- **What:** the title is now "The Partition Problem: Algorithms, Program and Experiments"; the abstract names the four algorithms with their bounds and the final algorithm, in fewer words than in Stage 2, and adds the implementation and the two main experimental findings.
 - **Why:** the document now covers Stages 2 and 4 (the instructor asked for one document where possible).
-- **Check:** the numbers in the last sentences of the abstract against Sections 9 and 10 ($\kappa \approx 100$ against $64$; $76\%$ at $n \approx 15$; none for $n \ge 50$).
+- **Check:** the numbers in the last sentences of the abstract against Sections 9 and 10 (equal times at $\kappa$ between $70$ and $200$, depending on $T$, against $64$; $76\%$ at $n \approx 15$; none for $n \ge 50$). Changed on Dec 4, 2026 with the new measurements (before, the abstract said "below about $100 \cdot 2^{n/2}$, which is 1.6 times the limit") and then shortened to about half: the sentence on the two parameters of the cost, the memory of meet in the middle, the sizes of the measured sets and the list of the confirmed growth rates were removed.
 
 ### `01_1_introduction.md` (6 changed lines)
 
@@ -28,13 +28,13 @@ This file is a review aid. It is not part of the report and the `Makefile` does 
 
 ### `03_meet_in_the_middle.md` (4 changed lines)
 
-- **Section 3.6, memory.** "$16$ bytes" became "$16$ bytes in the native type and $32$ bytes in the library type". *Why:* the default arithmetic has $32$-byte numbers, which doubles the memory of the lists.
+- **Section 3.6, memory.** "$16$ bytes" became "$16$ bytes in the native type and $32$ bytes in the library type". In the same paragraph (same line), "from tens of megabytes to about a gigabyte" became "to one or two gigabytes". *Why:* the default arithmetic has $32$-byte numbers, which doubles the memory of the lists; with them the lists take $2.1$ GB at $n = 50$ (Section 9.2).
 - **Sweep, no overflow.** "at most $S < 2^{128}$" became "at most $S$". *Why:* the bound $2^{128}$ no longer holds for every type.
 
 ### `04_dynamic_programming.md` (4 changed lines)
 
 - **Section 4.7, memory estimate.** Added the $64 \cdot 2^{n/2}$ bytes for the library type next to $32 \cdot 2^{n/2}$ for the native type. *Why:* same as above.
-- **After Proposition 4.4.** One sentence says that these are estimates and points to Sections 9.5 and 10. *Why:* the measurements show that the true limit is $T < 100 \cdot 2^{n/2}$, not $64 \cdot 2^{n/2}$. The proposition itself is unchanged and still true for its estimates.
+- **After Proposition 4.4.** One sentence says that these are estimates and points to Sections 9.5 and 10. *Why:* the measurements show that the factor of equal times is not exactly $64$: it lies between about $70$ and $200$, depending on $T$ (Section 9.5). The proposition itself is unchanged and still true for its estimates.
 
 ### `06_final_algorithm.md` (11 changed lines)
 
@@ -49,18 +49,24 @@ This file is a review aid. It is not part of the report and the `Makefile` does 
 ## 3. New files
 
 - `07_program.md`: the program (modules, input and output, build, options, tests). Written from `README.md` and `deliverable/readme.txt`; **to be checked by someone who knows the code.**
-- `08_method.md`: questions, input families (including why `trap` is the worst case), the experiments, the measuring method, the two machines.
-- `09_results.md`: results with the graphs of `bench/plots/`. Every number is taken from `bench/results/*.tsv`. The explanations marked "may", "possible cause" or "we did not check" are unverified hypotheses.
-- `10_parameters.md`: measured and proposed values of $N_{MITM}$, $T_{DP}$, $W_{DP}$ and $\kappa$.
+- `08_method.md`: what is common to all experiments, once: the input families (why the exact algorithms get `trap` and `target` sets), the table of the experiments, the measurement (warm-up, runs, the 30-second limit, what a point of a graph is), the machine, and five things to keep in mind (mains and battery, warm calls, small sizes, few sets, one system).
+- `09_results.md`: for each experiment the graph of `bench/plots/`, a table of key numbers, and the observations with what follows from them. Every number is computed from `bench/results/*.tsv` (the measurements of Dec 4, 2026 on one machine). Explanations that are not measured are marked as such ("inferred, not verified", "probably", "we did not examine").
+- `10_parameters.md`: the values of $N_{MITM}$, $T_{DP}$, $W_{DP}$ and $\kappa$ in the program, what the measurements support, and the proposed values.
 - `11_conclusions.md`: conclusions and the limits of the experiments.
-- `Makefile`, `.gitignore`: build of `partition_report.pdf` with the preamble and filter of Stage 2.
+
+Sections 8 to 11 were shortened on Dec 4, 2026 (editing only, no number changed): sentences that restated a table, repeated examples and repeated caveats were removed; the tables and figures are unchanged.
+- `Makefile`, `.gitignore`, `tex/figures.tex`: build of `partition_report.pdf` with the preamble and filter of Stage 2; `tex/figures.tex` sets every figure where it stands in the text (a floating figure next to a long table ran into the bottom margin).
 
 ## 4. Where the report and the program disagree
 
 The program uses $\kappa = 32$ and $W_{DP} = 10^{12}$; Section 10 proposes $100$ and $10^{11}$. If the proposal is accepted, the program, the defaults in `--help` and `deliverable/` must change; if not, Section 10 must be changed to the values of the program.
 
+What the measurements of Dec 4, 2026 say (Sections 9.5 and 10.1): every $\kappa$ from $59$ to $87$ chooses the faster algorithm in all 23 cells of E5, and every $\kappa$ up to $153$ in all but a tie; $32$ is below the interval (two cells $2.3$ and $2.6$ times slower), $64$ is inside, $100$ misses only the tie ($5\%$), and the grid cannot separate them. $W_{DP} = 10^{11}$ was measured ($1.7$ s); $10^{12}$ is an extrapolation (about $17$ to $46$ s).
+
 ## 5. Not done
 
-- The memory of the algorithms was not measured (Section 8.1).
-- The plots show the slowest set of each file, not the average over the sets (Section 8.4).
+- The memory of the algorithms was not measured (Section 8.3).
+- A point of a graph is the median over the sets of a file, not the mean (Section 8.3); E7 shows the slowest set.
+- E4 and A1 to A4 were measured on battery and are not comparable in absolute time with the other experiments (Section 8.5).
+- E7 did not run dynamic programming; the step of dynamic programming at $T = 2^{23}$ is explained but the explanation is not verified (Sections 9.3 and 9.7).
 - The Stage 2 PDF in `docs/stage2/` was not regenerated and does not match the combined report.

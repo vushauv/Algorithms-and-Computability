@@ -1,43 +1,33 @@
 ## 8. Method of the experiments
 
-The experiments check the analysis of Sections 2 to 6 against measurements, and determine the parameters of the final algorithm (Section 10). This section says what was measured, on which inputs and how, so that the measurements can be repeated.
+The experiments check the analysis of Sections 2 to 6 against measured times and give the data for the parameters of the final algorithm (Section 10). This section states what is common to all of them.
 
-### 8.1 Questions
+### 8.1 Input sets
 
-| | Question | Analysis |
-| --- | --- | --- |
-| Q1 | Do the running times follow the bounds of the analysis? | Theorems 2.5, 3.5, 4.3, 5.4 |
-| Q2 | Up to which $n$ and $T$ are the exact algorithms practical? | Section 1.4 |
-| Q3 | When both exact algorithms are in range, which is faster, and is the rule $T < 64 \cdot 2^{n/2}$ of Proposition 4.4 right? | Section 4.7 |
-| Q4 | How good is Karmarkar-Karp: how $d$ falls with $n$, and how often it misses a balanced partition? | Section 5.5 |
-| Q5 | What does the type of the numbers cost, as a function of the length of the numbers and of the size of the set? | Section 1.4 |
-
-The memory of the algorithms was not measured. Section 9 gives the estimates of the analysis for the memory, not measurements.
-
-### 8.2 Input sets
-
-All inputs are produced by one program with a fixed seed (20261204) and its own generator of random numbers, so that the files are the same on every system. A file holds several sets of one size, in the input format of Section 7.2. The families of sets are:
+All inputs are produced by one program from a fixed seed (20261204) with its own generator of random numbers, so the files are the same on every system. A file holds several sets of one size.
 
 | Family | Definition | Answer |
 | --- | --- | --- |
-| `random` | $n$ numbers of exactly $D$ digits, uniform | usually NO |
+| `random` | $n$ numbers of exactly $D$ digits, uniform | NO if the sum is odd, otherwise open |
 | `trap` | $n - 1$ numbers $4 r_i$ and one number $4 r + 2$, with random $r_i$, $r$ of $D$ digits | NO, with an even sum |
+| `target` | like `trap`, with $r_i$, $r$ uniform in $[0, T/n]$, so that $S/2 \approx T$ | NO, with an even sum |
 | `yes` | random numbers of $D$ digits; one number of the first half is replaced so that the two halves have equal sums; then shuffled | YES |
-| `target` | like `trap`, with $r_i \in [0, T/(2n)]$, so that $S/2 \approx T$ | NO |
 | `small` | $n$ numbers uniform in $[0, M]$, with duplicates and zeros | open |
 
-The family `trap` is the worst case of every exact algorithm. Its sum is $S \equiv 2 \pmod 4$: every $4 r_i$ is divisible by $4$, and $4r + 2$ leaves the remainder $2$. Hence $S$ is even, and the test of parity of Section 1.2 does not decide the input, but the target $T = S/2$ is odd, whereas every subset sum is even, since a subset either contains the number $4r + 2$ and its sum leaves the remainder $2$ modulo $4$, or does not and its sum is divisible by $4$. So no subset has the sum $T$ and the answer is NO, but only after the whole search: brute force visits all $2^{n-1}$ masks, meet in the middle sweeps both lists to the end and dynamic programming executes all $n$ steps. In `random` sets about half of the sets have an odd sum, which is answered at once, and the others may end earlier than in `trap`. Sets of the family `target` also have an even sum and an odd target. Section 9 labels each plot with the family.
+The exact algorithms are timed on `trap` and `target` sets only, because these force the whole search: the sum is $S \equiv 2 \pmod 4$, so the test of parity of Section 1.2 does not decide the input, but $T = S/2$ is odd whereas every subset sum is even. The answer NO is thus reached only after brute force has visited all $2^{n-1}$ masks, meet in the middle has swept both lists to the end, and dynamic programming has executed all $n$ steps. Half of the `random` sets have an odd sum and are answered by the test of parity in about a microsecond, so they are used only for Karmarkar-Karp, whose time does not depend on the answer, and for `SOLVE`.
 
-### 8.3 Experiments
+A number of a `trap` set is four times a number of $D$ digits, so it has $D$ or $D + 1$ digits, and the largest of a set has $D + 1$. The target of a `target` set is random around the nominal $T$: between $0.7$ and $1.4$ times $T$ for the sets with $n \le 50$, and within $15\%$ for $n \ge 100$.
 
-$I$ is the number of sets in a file and $R$ the number of runs of each set. "All three" means the three arithmetics of Section 1.4: native, library (`boost`) and own with the base $2^{32}$.
+### 8.2 Experiments
+
+$I$ is the number of sets in a file and $R$ the number of timed runs of each set. "All three" means the three arithmetics of Section 1.4: native, library (`boost` in the legends of the graphs) and own with the base $2^{32}$.
 
 | | Algorithm | Sets | Varied | Arithmetics | $I \times R$ |
 | --- | --- | --- | --- | --- | --- |
 | E1 | brute force | `trap`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 34$ | all three | $3 \times 3$ |
 | E2 | meet in the middle | `trap`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 50$ | all three | $3 \times 3$ |
 | E3a | dynamic programming | `target`, $n = 100$ | $T = 10^3$ to $10^9$ in steps of $\sqrt{10}$ | all three | $5 \times 3$ |
-| E3b | dynamic programming | `target`, $T \approx 10^7$ | $n = 2$ to $10^5$ | all three | $2 \times 3$ |
+| E3b | dynamic programming | `target`, $T = 10^7$ | $n = 2$ to $10^5$ | all three | $2 \times 3$ |
 | E4 | Karmarkar-Karp | `random`, $D = 25$ | $n = 2$ to $10^6$ | all three | $20 \times 3$ |
 | E5 | dynamic programming and meet in the middle on the same sets | `target` | $n = 24, 28, \dots, 44$ and $T = 10^5, \dots, 10^8$ | library | $5 \times 3$ |
 | E6 | Karmarkar-Karp, $d$ only | `random`, $D = 3, 10, 25$; `yes`, $D = 3$ | $n = 4$ to $10^5$ | library | $50 \times 1$ |
@@ -45,29 +35,27 @@ $I$ is the number of sets in a file and $R$ the number of runs of each set. "All
 | A1 | Karmarkar-Karp | `random`, $n = 10^4$ | $D = 1$ to $10^4$ | all three | $5 \times 3$ |
 | A2 | meet in the middle | `trap`, $n = 30$ | the same $D$ | all three | $5 \times 3$ |
 | A3 | brute force | `trap`, $n = 20$ | the same $D$ | all three | $5 \times 3$ |
-| A4 | Karmarkar-Karp and meet in the middle | $D = 25$ and $D = 1000$ | the base of `own`, $2$ to $2^{32}$ | own, with the other two as reference | $5 \times 3$ |
+| A4 | Karmarkar-Karp, meet in the middle | as A1 and A2, $D = 25$ and $1000$ | the base of own, $2$ to $2^{32}$ | own; the other two as reference | $5 \times 3$ |
 
-E1 to E4 show time against the size of the set, as the analysis states it, E5 compares the two exact algorithms, E6 measures the quality of the approximation, E7 runs the final algorithm, and A1 to A4 compare the arithmetics.
+E1 to E4 test the bounds of Theorems 2.5, 3.5, 4.3 and 5.4, E5 the comparison of Section 4.7, E6 the quality of the approximation (Section 5.5), E7 the final algorithm with the parameters of the program, and A1 to A4 the cost of the arithmetics. The ranges are those attempted; a curve ends where the time limit of Section 8.3 was reached.
 
-### 8.4 Measurement
+### 8.3 Measurement
 
-- **Timing.** Only the call of the algorithm is timed, with the monotonic clock of the standard library. Reading the input, checking the result and writing are outside. A call that is too short to measure is repeated, $1, 2, 4, \dots$ times, until the repetitions take at least $10$ ms, and the time of the call is the total divided by the number of repetitions. An untimed call precedes the timed ones.
-- **Verification.** Before a time is written, the result is checked: a YES comes with two non-empty disjoint parts that cover the set and have equal sums; Karmarkar-Karp returns a partition whose sums differ by $d$; the answer equals the known one for `trap` and `yes`; and all arithmetics give the same answer and the same $d$ on the same set.
-- **Limit.** If one file takes more than 30 seconds in one arithmetic (all its sets and runs together), the file is left out whole and the larger files of that experiment are skipped for that arithmetic, so every time in the results comes from a file measured to the end. In E5 and E7 the files are not ordered by difficulty, so there a file over the limit is left out and the next files are still measured. This is why some series end earlier than others.
-- **What is plotted.** The time of a set is the median of its $R$ runs. In the plots of Section 9 a point is the time of the **slowest set** of the file, not an average over the sets, because in `random` sets a set with an odd sum is answered at once, in about a microsecond, and an average would mix the two kinds of sets. For the sets of `trap` the median over the sets of a file is at most a third below the slowest one in E1 for $n \ge 20$ (for example, brute force with $n = 28$ in the library arithmetic: the slowest set takes $4.84$ s, the median $4.30$ s). E3b is an exception: its points are the median over the sets, since their targets differ. The files with the complete data keep one row for each run, so any other statistic can be computed from them.
-- **Seed and repetition.** The generator, the program of the measurements and the plots are in the repository (`bench/`), and a file of results begins with the commit, the compiler and its flags, and the seed.
+- **Timing.** Only the call of the algorithm is timed, with the monotonic clock of the standard library. For each set, one untimed call is followed by $R$ timed runs. The first run repeats a short call $1, 2, 4, \dots$ times, until the repetitions take at least $10$ ms; the other runs use the same number of repetitions. The time of a run is the total divided by that number.
+- **Verification.** Every result is checked before its time is written: a YES comes with a valid balanced partition, the sums of the partition of Karmarkar-Karp differ by its $d$, the answer is NO for every `trap` set, and all arithmetics agree on the answer and on $d$.
+- **Limit.** One file in one arithmetic may take $30$ seconds in all, with the untimed calls and the checks. A file over the limit is left out whole, and the larger files of the experiment are skipped for that arithmetic (not in E5 and E7, whose files are not ordered by difficulty). Since a file needs at least $I \cdot (R + 1)$ calls, the last point of a curve is a call of at most $30 / (I (R + 1))$ seconds: $3.75$ s for $I = 2$, $2.5$ s for $I = 3$, $1.5$ s for $I = 5$ and $0.375$ s for $I = 20$. This is why the curves of the three arithmetics end at different sizes.
+- **Point of a graph.** The time of a set is the median of its $R$ runs, and a point is the median of these times over the sets of the file. In E7 a point is the slowest set, since its files hold `random` sets, and in E6 the mean of $d$ over the $50$ sets. A dashed line $c \cdot f(x)$ is the bound $f$ of the analysis, with $c$ the median of time$/f(x)$ over the points of the longest curve. In A1 to A4 the number of digits is that of the largest number of the set.
+- **Memory.** It was not measured; where Section 9 gives a size, it is the estimate of the analysis.
+- **Repetition.** The generator, the measuring program, the data with one row for each run, and the script of the graphs are in `bench/` of the sources. Each file of results names the commit, the compiler, its flags and the seed, and lists the files that went over the limit.
 
-### 8.5 Machines
+### 8.4 Machine
 
-The measurements come from two machines. Absolute times of experiments from different machines are not compared in Section 9.
+All measurements were made on December 4, 2026, on one laptop: Intel Core i7-1355U (two performance and eight efficient cores, a shared cache of $12$ MiB), $15$ GiB of memory, Ubuntu 24.04 with glibc 2.39, GCC 13.3.0 with `-std=c++20 -O2`. The program uses one thread. The files of results name three commits, which differ only in the limit and in the number of sets of some experiments, not in the algorithms.
 
-| | Machine A | Machine B |
-| --- | --- | --- |
-| System | Windows 11 Home | Ubuntu 24.04.5 |
-| Processor | Intel Core i7-1165G7, $2.8$ GHz, 4 cores | Intel Core i7-1355U, 10 cores |
-| Memory | $11.7$ GiB | $15$ GiB |
-| Compiler | GCC 13.2.0, static | GCC 13.3.0 |
-| Flags | `-std=c++20 -O2` | `-std=c++20 -O2` |
-| Experiments | E1 to E6, A1 (Nov 25, 2026, commit 6a08e45) | A2 to A4 (Nov 30; the sets of `trap` were changed in the working tree after commit 05ce0d7), E7 (Nov 30; the sizes of E7 were changed in the working tree of commit cfbe1fa) |
+### 8.5 What to keep in mind
 
-The program uses one thread. Two of the series on machine B were built from a working tree that was committed afterwards; their data files name the commit on which that tree was based.
+1. **Two groups of experiments.** E1, E2, E3, E5, E6 and E7 ran with the laptop on mains, and E4 and A1 to A4 on battery, where the same call takes $1.6$ to $1.9$ times longer (brute force, $n = 20$, $D = 25$, library: $5.4$ ms in E1 and $8.7$ ms in A3; meet in the middle, $n = 30$: $7.9$ ms in E2 and $14.7$ ms in A2). Absolute times are compared only within a group; the ratios between the arithmetics inside one graph are not affected.
+2. **A repeated call is a warm call.** The earlier calls on the same set prepare the caches and the branch predictor of the processor, so a call of microseconds can be several times shorter than one call on a new set (Section 9.2).
+3. **Small sizes.** For the smallest sets the fixed cost of a call (the preliminary checks, the allocation) dominates, and a curve lies above its bound $c \cdot f$. Constants and ratios are quoted for larger sizes.
+4. **Few sets.** A point of a time graph is the median of $2$ to $5$ sets ($20$ in E4; the slowest of $5$ in E7). The `trap` sets of a file differ by a few percent (meet in the middle, $n = 44$, library: $1.45$, $1.47$ and $1.48$ s); where the sets of a file differ more, Section 9 says so.
+5. **One system.** The shapes of the curves follow from the algorithms; the constants, and in particular the effect of the allocator in Section 9.3, may differ on another system such as Windows.
