@@ -48,6 +48,6 @@ where $K$ is the number of subsets and can only be 2. The options are:
 | `--n-mitm N`, `--t-dp T`, `--w-dp W` | the parameters $N_{MITM}$, $T_{DP}$ and $W_{DP}$ of Section 1.4 |
 | `--no-color`, `--quiet` | plain text; nothing on the console except errors |
 
-The defaults are those of the column Program in Section 10.1; $\kappa$ is fixed in the program and has no option. Hard limits: brute force accepts at most $64$ numbers, `--n-mitm` is at most $64$ and `--t-dp` at most $2^{63} - 1$.
+The defaults are the values of Section 10.1; $\kappa$ is fixed in the program and has no option. Hard limits: brute force accepts at most $64$ numbers, `--n-mitm` is at most $64$ and `--t-dp` at most $2^{63} - 1$.
 
 The exit codes are 0 for success, 1 for an invalid input file, 2 for an invalid command line, 3 if an algorithm could not run on some set (brute force on more than $64$ numbers, or a table that does not fit in the memory), and 4 if the results file could not be written. Meet in the middle and dynamic programming refuse a table that does not fit in the physical memory (on Linux). With `--algorithm mitm` or `dp`, a set outside the ranges is skipped with a warning; its line in the results file then holds the partition of Karmarkar-Karp.

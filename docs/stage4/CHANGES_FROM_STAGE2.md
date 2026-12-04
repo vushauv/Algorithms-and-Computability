@@ -12,6 +12,7 @@ This file is a review aid. It is not part of the report and the `Makefile` does 
 
 - **What:** the title is now "The Partition Problem: Algorithms, Program and Experiments"; the abstract names the four algorithms with their bounds and the final algorithm, in fewer words than in Stage 2, and adds the implementation and the two main experimental findings.
 - **Why:** the document now covers Stages 2 and 4 (the instructor asked for one document where possible).
+- **Final algorithm in the abstract.** The sentence on the final algorithm now says that every input is answered by the most efficient algorithm that can decide it, and the second paragraph that the rule $T < 64 \cdot 2^{n/2}$ chose the faster exact algorithm in all 23 measured cells. *Why:* this is the main result of the experiments on the final algorithm (Sections 9.5, 9.7 and 10).
 - **Check:** the numbers in the last sentences of the abstract against Sections 9 and 10 (equal times at $\kappa$ between $70$ and $200$, depending on $T$, against $64$; $76\%$ at $n \approx 15$; none for $n \ge 50$). Changed on Dec 4, 2026 with the new measurements (before, the abstract said "below about $100 \cdot 2^{n/2}$, which is 1.6 times the limit") and then shortened to about half: the sentence on the two parameters of the cost, the memory of meet in the middle, the sizes of the measured sets and the list of the confirmed growth rates were removed.
 
 ### `01_1_introduction.md` (6 changed lines)
@@ -51,17 +52,15 @@ This file is a review aid. It is not part of the report and the `Makefile` does 
 - `07_program.md`: the program (modules, build, options). Written from `README.md` and `deliverable/readme.txt`; **to be checked by someone who knows the code.**
 - `08_method.md`: what is common to all experiments, once: the input families (why the exact algorithms get `trap` and `target` sets), the table of the experiments, the measurement (warm-up, runs, the 30-second limit, what a point of a graph is), the machine, and four things to keep in mind (warm calls, small sizes, few sets, one system).
 - `09_results.md`: for each experiment the graph of `bench/plots/` and the observations with what follows from them. Every number is computed from `bench/results/*.tsv` (the measurements of Dec 4, 2026 on one machine). Explanations that are not measured are marked as such ("inferred, not verified", "probably", "we did not examine").
-- `10_parameters.md`: the values of $N_{MITM}$, $T_{DP}$, $W_{DP}$ and $\kappa$ in the program, what the measurements support, and the proposed values.
+- `10_parameters.md`: the values of $N_{MITM}$, $T_{DP}$, $W_{DP}$ and $\kappa$ in the program and the measurements that support them.
 - `11_conclusions.md`: conclusions and the limits of the experiments.
 
-Sections 8 to 11 were shortened on Dec 4, 2026 (editing only, no number changed): sentences that restated a table, repeated examples and repeated caveats were removed; the figures are unchanged. Later on the same day the tables of key numbers under the figures of Section 9 were removed, and E4 and A1 to A4 were measured again with the laptop plugged in, as the other experiments were.
+Sections 8 to 11 were shortened on Dec 4, 2026 (editing only, no number changed): sentences that restated a table, repeated examples and repeated caveats were removed; the figures are unchanged. Later on the same day the tables of key numbers under the figures of Section 9 were removed, and E4 and A1 to A4 were measured again; E7 was measured again with the new rule of the program ($\kappa = 64$).
 - `Makefile`, `.gitignore`, `tex/figures.tex`: build of `partition_report.pdf` with the preamble and filter of Stage 2; `tex/figures.tex` sets every figure where it stands in the text (a floating figure next to a long table ran into the bottom margin).
 
-## 4. Where the report and the program disagree
+## 4. Where the report and the program disagreed
 
-The program uses $\kappa = 32$ and $W_{DP} = 10^{12}$; Section 10 proposes $100$ and $10^{11}$. If the proposal is accepted, the program, the defaults in `--help` and `deliverable/` must change; if not, Section 10 must be changed to the values of the program.
-
-What the measurements of Dec 4, 2026 say (Sections 9.5 and 10.1): every $\kappa$ from $59$ to $87$ chooses the faster algorithm in all 23 cells of E5, and every $\kappa$ up to $153$ in all but a tie; $32$ is below the interval (two cells $2.3$ and $2.6$ times slower), $64$ is inside, $100$ misses only the tie ($5\%$), and the grid cannot separate them. $W_{DP} = 10^{11}$ was measured ($1.7$ s); $10^{12}$ is an extrapolation (about $17$ to $46$ s).
+Until Dec 4, 2026 the program used $\kappa = 32$ and $W_{DP} = 10^{12}$ and Section 10 proposed $100$ and $10^{11}$. Now both have $\kappa = 64$ and $W_{DP} = 10^{11}$, and Section 10 has one column of values. *Why:* $64$ is the value of Proposition 4.4 and lies in the interval $59$ to $87$ for which the rule chooses the faster algorithm in all 23 cells of E5; $32$ was below it (two cells $2.3$ and $2.6$ times slower) and $100$ misses one cell by $5\%$. $W_{DP} = 10^{11}$ was measured ($1.7$ s); $10^{12}$ was an extrapolation (about $17$ to $46$ s).
 
 ## 5. Not done
 
