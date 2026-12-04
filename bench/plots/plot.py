@@ -27,7 +27,8 @@ def load(name):
     df["family"] = df.file.str.extract(r"^([a-z]+)", expand=False)
     df["D"] = df.file.str.extract(r"_d(\d+)", expand=False).astype(float)
     df["T_file"] = df.file.str.extract(r"_T(\d+)", expand=False).astype(float)
-    # The 5-minute rule cuts a series without marking it: drop the files with
+    # A file over the time limit has no rows (bench leaves it out whole). Kept
+    # for older data, where such a file was cut short: drop the files with
     # fewer rows than the others of the experiment.
     keys = ["algorithm", "arithmetic", "base", "file"]
     rows = df.groupby(keys, dropna=False).time_s.transform("size")

@@ -159,20 +159,23 @@ from a wrong answer:
 
 A failed check stops the program with a message naming the file and the set.
 
-### 2.5 The 5-minute rule
+### 2.5 The 30-second rule
 
-So that a full run stays short: **if one file in one arithmetic takes more
-than 5 minutes in total, the larger files of that experiment are skipped
+So that a full run stays short (about half an hour): **if one file in one
+arithmetic takes more than 30 seconds in total (all its sets and runs), the
+file is left out whole and the larger files of that experiment are skipped
 for that arithmetic**; the other arithmetics and experiments go on. The
-slow file's rows are kept, with `status` = `over_limit`.
+results file gets a comment line naming the file left out, and no rows for
+it, so every time in the results comes from a file measured to the end.
+(Until Dec 4, 2026 the limit was 5 minutes and the rows of the slow file
+were kept.)
 
-A single call cannot be interrupted, so the files of section 4 are chosen
-so that no single call comes near 5 minutes: the last size of every series
-should take at most a minute per call.
+A single call cannot be interrupted, so the limit is checked between the
+calls and a file can run over it by one call before it is dropped.
 
-With this rule, a series that reaches the limit costs at most about 10
-minutes (sizes grow geometrically, so all earlier files together take at
-most as long as the last one). **A full run should take 1 to 3 hours.**
+With this rule, a series that reaches the limit costs at most about 2
+minutes (sizes grow geometrically, so all earlier files together take
+about as long as the last one). **A full run should take about half an hour.**
 `bench` prints the total time at the end; if it is much longer, thin the
 file lists or use fewer sets per file.
 
@@ -239,8 +242,8 @@ $I$ is the number of sets per file, $R$ the runs per set. "All three" means
 
 | Id | Algorithm | Files (family) | Sizes | Arithmetics | $I$ × $R$ |
 | --- | --- | --- | --- | --- | --- |
-| E1 | `bf` | `trap`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 34$ | all three | 10 × 3 |
-| E2 | `mitm` | `trap`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 50$ | all three | 10 × 3 |
+| E1 | `bf` | `trap`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 34$ | all three | 3 × 3 |
+| E2 | `mitm` | `trap`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 50$ | all three | 3 × 3 |
 | E3a | `dp` | `target`, $n = 100$ | $T = 10^3, 10^{3.5}, \ldots, 10^9$ | all three | 5 × 3 |
 | E3b | `dp` | `target`, $T = 10^7$ | $n = 2, 5, 10, 20, 50, 100, 300, 1000, 3000, 10^4, 3 \cdot 10^4, 10^5$ | all three | 5 × 3 |
 | E4 | `kk` | `random`, $D = 25$ | $n = 2, 3, \ldots, 10, 15, 20, 30, 50, 75, 100, 150, 200, 300, 500, 10^3, 3 \cdot 10^3, \ldots, 10^6$ | all three | 20 × 3 |

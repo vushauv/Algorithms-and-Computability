@@ -29,5 +29,6 @@ It writes one graph per experiment, `bench/plots/<experiment>.png` (`E1.png`,
   answered at once by the preliminary check, in about a microsecond.
 - E3b is the exception: its point is the median over the sets, since their
   targets differ, and $n = 2$ is left out (no table is built for it).
-- A file that the 5-minute rule cut short (fewer rows than the other files of
-  its experiment) is left out.
+- A file over the time limit has no rows in the data. In older data, where
+  such a file was cut short (fewer rows than the other files of its
+  experiment), it is left out.

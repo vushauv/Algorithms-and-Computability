@@ -34,8 +34,8 @@ $I$ is the number of sets in a file and $R$ the number of runs of each set. "All
 
 | | Algorithm | Sets | Varied | Arithmetics | $I \times R$ |
 | --- | --- | --- | --- | --- | --- |
-| E1 | brute force | `trap`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 34$ | all three | $10 \times 3$ |
-| E2 | meet in the middle | `trap`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 50$ | all three | $10 \times 3$ |
+| E1 | brute force | `trap`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 34$ | all three | $3 \times 3$ |
+| E2 | meet in the middle | `trap`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 50$ | all three | $3 \times 3$ |
 | E3a | dynamic programming | `target`, $n = 100$ | $T = 10^3$ to $10^9$ in steps of $\sqrt{10}$ | all three | $5 \times 3$ |
 | E3b | dynamic programming | `target`, $T \approx 10^7$ | $n = 2$ to $10^5$ | all three | $5 \times 3$ |
 | E4 | Karmarkar-Karp | `random`, $D = 25$ | $n = 2$ to $10^6$ | all three | $20 \times 3$ |
@@ -53,7 +53,7 @@ E1 to E4 show time against the size of the set, as the analysis states it, E5 co
 
 - **Timing.** Only the call of the algorithm is timed, with the monotonic clock of the standard library. Reading the input, checking the result and writing are outside. A call that is too short to measure is repeated, $1, 2, 4, \dots$ times, until the repetitions take at least $10$ ms, and the time of the call is the total divided by the number of repetitions. An untimed call precedes the timed ones.
 - **Verification.** Before a time is written, the result is checked: a YES comes with two non-empty disjoint parts that cover the set and have equal sums; Karmarkar-Karp returns a partition whose sums differ by $d$; the answer equals the known one for `trap` and `yes`; and all arithmetics give the same answer and the same $d$ on the same set.
-- **Limit.** If one file takes more than five minutes in one arithmetic, the larger files of that experiment are skipped for it. This is why some series end earlier than others.
+- **Limit.** If one file takes more than 30 seconds in one arithmetic (all its sets and runs together), the file is left out whole and the larger files of that experiment are skipped for that arithmetic, so every time in the results comes from a file measured to the end. This is why some series end earlier than others.
 - **What is plotted.** The time of a set is the median of its $R$ runs. In the plots of Section 9 a point is the time of the **slowest set** of the file, not an average over the sets, because in `random` sets a set with an odd sum is answered at once, in about a microsecond, and an average would mix the two kinds of sets. For the sets of `trap` the median over the sets of a file is at most a third below the slowest one in E1 for $n \ge 20$ (for example, brute force with $n = 28$ in the library arithmetic: the slowest set takes $4.84$ s, the median $4.30$ s). E3b is an exception: its points are the median over the sets, since their targets differ. The files with the complete data keep one row for each run, so any other statistic can be computed from them.
 - **Seed and repetition.** The generator, the program of the measurements and the plots are in the repository (`bench/`), and a file of results begins with the commit, the compiler and its flags, and the seed.
 

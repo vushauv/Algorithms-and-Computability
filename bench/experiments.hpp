@@ -107,7 +107,7 @@ inline const std::vector<Experiment> kExperiments = [] {
                                                                28, 29, 30, 31, 32, 33, 34});
     std::vector<ExperimentFile> e1;
     for (std::size_t n : bf_sizes) {
-        e1.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 10));
+        e1.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 3));
     }
     result.push_back({"E1", Algorithm::BruteForce, std::move(e1), kAllArithmetics, 3, {}});
 
@@ -115,7 +115,7 @@ inline const std::vector<Experiment> kExperiments = [] {
     for (std::size_t n = 14; n <= 50; ++n) mitm_sizes.push_back(n);
     std::vector<ExperimentFile> e2;
     for (std::size_t n : mitm_sizes) {
-        e2.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 10));
+        e2.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 3));
     }
     result.push_back({"E2", Algorithm::MeetInTheMiddle, std::move(e2), kAllArithmetics, 3, {}});
 
