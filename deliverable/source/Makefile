@@ -4,6 +4,15 @@
 #   make windows   static Windows executable, build/windows/partition.exe
 #   make clean     remove build/
 #
+# The benchmarks of the report (Section 8), when bench/ is next to src/
+# (bench/README.md; a full run takes about half an hour and overwrites
+# bench/results/):
+#   make bench-build   build/linux/generate and build/linux/bench
+#   make bench         build them, then generate the inputs in bench/inputs/
+#                      and measure; EX=E6 runs one experiment only
+#   make bench-windows static build/windows/generate.exe and bench.exe; run
+#                      them in bench/ on Windows (generate.exe, then bench.exe)
+#
 # Without make (the same commands):
 #   g++ -std=c++20 -O2 -Isrc -isystem third_party -DBOOST_MP_STANDALONE \
 #       src/*.cpp src/algorithms/*.cpp -o partition
@@ -23,8 +32,14 @@ WINDOWS  = build/windows/partition.exe
 
 SRC      = $(wildcard src/*.cpp src/algorithms/*.cpp)
 OBJ      = $(SRC:%.cpp=$(BUILD)/%.o)
+LIB_SRC  = $(filter-out src/main.cpp,$(SRC))
+# The flags as bench writes them into its results: commas for the spaces.
+empty :=
+space := $(empty) $(empty)
+comma := ,
+BENCH_FLAGS = $(subst $(space),$(comma),$(CXXFLAGS))
 
-.PHONY: all windows clean
+.PHONY: all windows bench-build bench bench-windows clean
 
 all: $(PROGRAM)
 
@@ -36,6 +51,21 @@ $(PROGRAM): $(OBJ)
 windows:
 	mkdir -p build/windows
 	$(MINGW) $(CXXFLAGS) -static -s $(INCLUDES) $(SRC) -o $(WINDOWS)
+
+# The benchmarks: the library sources without main.cpp, plus bench/.
+bench-build:
+	mkdir -p $(BUILD)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) bench/generate.cpp -o $(BUILD)/generate
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -DBENCH_FLAGS=\"$(BENCH_FLAGS)\" \
+	    bench/bench.cpp $(LIB_SRC) -o $(BUILD)/bench
+
+bench: bench-build
+	cd bench && ../$(BUILD)/generate $(EX) && ../$(BUILD)/bench $(EX)
+
+bench-windows:
+	mkdir -p build/windows
+	$(MINGW) $(CXXFLAGS) -static -s $(INCLUDES) bench/generate.cpp -o build/windows/generate.exe
+	$(MINGW) $(CXXFLAGS) -static -s $(INCLUDES) bench/bench.cpp $(LIB_SRC) -o build/windows/bench.exe
 
 # -MMD -MP: dependency files, so that a changed header rebuilds its users.
 $(BUILD)/%.o: %.cpp

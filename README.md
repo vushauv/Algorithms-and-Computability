@@ -20,8 +20,8 @@ installation.
 
 ```sh
 make             # build/linux/partition
-make test        # build and run the tests (from the repository root; about 37 s once built)
-make test-quick  # the same without the slow checks (about 5 s); see tests/README.md
+make test        # build and run the tests (from the repository root; at most 90 s once built)
+make test-quick  # the same without the slow checks (about 15 s); see tests/README.md
 make windows     # static build/windows/partition.exe, needs no DLLs
 make deliverable # the same, copied to deliverable/partition.exe
 make clean
@@ -98,6 +98,10 @@ examples\run_examples.bat
 The sample inputs and their expected results are described in
 `deliverable/examples/readme.txt`.
 
+The final package of Stage 4 is assembled by `make deliverable-final`, which
+rebuilds `deliverable_final/` from scratch with the folders `Doc`, `Exe`,
+`Examples` and `Source`.
+
 ## Stage 4: experiments and report
 
 - **Benchmarks.** `make bench` builds the two C++ executables `generate` and
@@ -105,7 +109,7 @@ The sample inputs and their expected results are described in
   experiment; one experiment alone and the Windows build are described in
   `bench/README.md`, the specification in `docs/stage4/benchmark_framework.md`.
 - **Measurements.** `bench/results/*.tsv`, one file per experiment, with the
-  machines in `bench/results/machine.txt`.
+  machine in `bench/results/machine.txt`.
 - **Graphs.** `bench/plots/*.png`, drawn from the measurements by
   `bench/plots/plot.py` (Python, `bench/plots/README.md`).
 - **Report.** One document for Stages 2 and 4 in `docs/stage4/`, one file per

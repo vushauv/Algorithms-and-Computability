@@ -4,13 +4,13 @@ Input files in the format of the assignment: line 1 is the number of sets;
 each next line is one multiset of non-negative integers separated by single
 spaces.
 
-Run one of them from the folder above this one (where partition.exe is):
+Run one of them from the folder Exe\ (where partition.exe is):
 
-    partition.exe examples\01_report_examples.txt 2
+    partition.exe ..\Examples\01_report_examples.txt 2
 
-or all of them at once with examples\run_examples.bat. Each run also saves
+or all of them at once with Examples\run_examples.bat. Each run also saves
 its results next to the input, for example
-examples\01_report_examples_output.txt.
+Examples\01_report_examples_output.txt.
 
 
 VALID INPUTS
@@ -106,7 +106,7 @@ Valid inputs for the default arithmetic and for --arithmetic own, which have
 no limit on the size of a number. With --arithmetic native (128-bit
 integers) each one is an error with exit code 1:
 
-    partition.exe --arithmetic native examples\native_limits\01_value_too_large.txt 2
+    partition.exe --arithmetic native ..\Examples\native_limits\01_value_too_large.txt 2
 
 01_value_too_large.txt           a value of 10^38
 02_sum_too_large.txt             the sum of a set reaches 2^128
