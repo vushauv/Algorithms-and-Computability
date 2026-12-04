@@ -6,7 +6,7 @@ Note: a run of bench overwrites this file with its four lines.
 system: Linux
 threads: 12
 compiler: 13.3.0
-date: 2026-12-04T12:33:59Z
+date: 2026-12-04T12:59:49Z
 
 computer: one laptop for all experiments
 processor: 13th Gen Intel Core i7-1355U, 10 cores, 12 threads
@@ -20,17 +20,13 @@ compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 flags: -std=c++20 -O2 -Wall -Wextra -Wpedantic
 threads used: 1 (the program is single-threaded; bench is not pinned to a core)
 
-power: all experiments ran with the laptop plugged in
-  E6, E3b, E3a, E1, E2, E7, E5: 07:06 to 08:13 UTC
-  A2, A3, A4, E4, A1:           12:22 to 12:38 UTC (measured again; the first
-                                run of these five was on battery)
-
 commits in the headers of the result files:
-  E6: 3780993    E3a, E3b: 4222111    E1, E2, E5, E7: 10fd99e
-  A1 to A4, E4: 36eccc3
-  Between these commits src/ did not change. bench/bench.cpp changed only in
-  the time limit (300 s to 30 s, a file over it is left out whole) and
-  bench/experiments.hpp in the number of sets of E1, E2, E3b and E7, in the
-  targets of E5 and in the rule that E5 and E7 go on after a file over the
-  limit. Every result file has the settings of its experiment as they are in
-  bench/experiments.hpp now (checked against the rows of the files).
+  E6: 3780993    E3a, E3b: 4222111    E1, E2, E5: 10fd99e
+  A1 to A4, E4: 36eccc3    E7: 69a5a4f
+  Up to 36eccc3 src/ did not change; 69a5a4f changed the rule of SOLVE
+  (T/64 instead of T/32) and the default of --w-dp, which only E7 uses.
+  bench/bench.cpp changed only in the time limit (300 s to 30 s, a file over
+  it is left out whole) and bench/experiments.hpp in the number of sets of
+  E1, E2, E3b and E7, in the targets of E5 and in the rule that E5 and E7 go
+  on after a file over the limit. Every result file has the settings of its
+  experiment as they are in bench/experiments.hpp now.

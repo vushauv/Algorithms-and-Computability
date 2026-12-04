@@ -63,6 +63,6 @@ file).
 threads, compiler, date); the rest of that file is written by hand, so keep
 a copy before a new run.
 
-The committed data were measured on Dec 4, 2026 on one laptop, plugged in.
+The committed data were measured on Dec 4, 2026 on one laptop.
 The files name several commits (`src/` is the same in all).
 `bench/results/machine.txt` has the details.

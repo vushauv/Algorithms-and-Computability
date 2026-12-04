@@ -143,8 +143,8 @@ def faster_map():
         ax.scatter(part.n, part.T_file, s=80, marker="s" if dp_wins else "o",
                    label="dynamic programming faster" if dp_wins else "meet in the middle faster")
     n = sorted(time.n.unique())
-    ax.plot(n, [32 * 2 ** (k / 2) for k in n], "k--", label="rule of SOLVE: T / 32 = 2^(n/2)")
-    ax.plot(n, [c * 2 ** (k / 2) for k in n], "k-", lw=1,
+    ax.plot(n, [64 * 2 ** (k / 2) for k in n], "k-", label="rule of SOLVE: T / 64 = 2^(n/2)")
+    ax.plot(n, [c * 2 ** (k / 2) for k in n], "k--", lw=1,
             label=f"equal times, measured: T / {c:.0f} = 2^(n/2)")
     ax.set_yscale("log")
     ax.set_xticks(n)
