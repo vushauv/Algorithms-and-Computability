@@ -4,11 +4,12 @@ Laboratory assignment, fall 2026: the partition problem (basic version, two
 subsets with equal sums). See `task.md` for the assignment and
 `CONSTITUTION.md` for the project rules.
 
-Status: Stage 2 (the report in `docs/stage2/`) is finished; Stage 3 (the
-program, due Nov 20, 2026) is written: for every set of the input file the
-program runs the final algorithm of Section 6 of the report and prints the
-answer (YES, NO or UNKNOWN) with the Karmarkar-Karp partition, and with YES a
-balanced partition.
+Status: Stage 2 (the report in `docs/stage2/`) and Stage 3 (the program) are
+finished: for every set of the input file the program runs the final algorithm
+of Section 6 of the report and prints the answer (YES, NO or UNKNOWN) with the
+Karmarkar-Karp partition, and with YES a balanced partition. Stage 4 (due
+Dec 4, 2026) adds the experiments in `bench/` and the combined report in
+`docs/stage4/`; see "Stage 4: experiments and report" below.
 
 ## Program
 
@@ -96,6 +97,21 @@ examples\run_examples.bat
 
 The sample inputs and their expected results are described in
 `deliverable/examples/readme.txt`.
+
+## Stage 4: experiments and report
+
+- **Benchmarks.** `make bench` builds the two C++ executables `generate` and
+  `bench`, writes the input files from a fixed seed and measures every
+  experiment; one experiment alone and the Windows build are described in
+  `bench/README.md`, the specification in `docs/stage4/benchmark_framework.md`.
+- **Measurements.** `bench/results/*.tsv`, one file per experiment, with the
+  machines in `bench/results/machine.txt`.
+- **Graphs.** `bench/plots/*.png`, drawn from the measurements by
+  `bench/plots/plot.py` (Python, `bench/plots/README.md`).
+- **Report.** One document for Stages 2 and 4 in `docs/stage4/`, one file per
+  section; `make` in that folder builds `partition_report.pdf` with the same
+  tools as the Stage 2 report below. `docs/stage4/CHANGES_FROM_STAGE2.md`
+  lists what changed compared with Stage 2.
 
 ## Stage 2 report
 
