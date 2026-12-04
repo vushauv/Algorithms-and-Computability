@@ -39,7 +39,7 @@ $I$ is the number of sets in a file and $R$ the number of runs of each set. "All
 | E3a | dynamic programming | `target`, $n = 100$ | $T = 10^3$ to $10^9$ in steps of $\sqrt{10}$ | all three | $5 \times 3$ |
 | E3b | dynamic programming | `target`, $T \approx 10^7$ | $n = 2$ to $10^5$ | all three | $2 \times 3$ |
 | E4 | Karmarkar-Karp | `random`, $D = 25$ | $n = 2$ to $10^6$ | all three | $20 \times 3$ |
-| E5 | dynamic programming and meet in the middle on the same sets | `target` | $n = 24, 28, \dots, 44$ and $T = 10^5, \dots, 10^9$ | library | $5 \times 3$ |
+| E5 | dynamic programming and meet in the middle on the same sets | `target` | $n = 24, 28, \dots, 44$ and $T = 10^5, \dots, 10^8$ | library | $5 \times 3$ |
 | E6 | Karmarkar-Karp, $d$ only | `random`, $D = 3, 10, 25$; `yes`, $D = 3$ | $n = 4$ to $10^5$ | library | $50 \times 1$ |
 | E7 | `SOLVE` | `random`, $D = 25$; `small`, $M = 1000$ | $n = 2$ to $1000$ | library | $5 \times 3$ |
 | A1 | Karmarkar-Karp | `random`, $n = 10^4$ | $D = 1$ to $10^4$ | all three | $5 \times 3$ |

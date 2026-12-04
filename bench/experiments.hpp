@@ -163,8 +163,7 @@ inline const std::vector<Experiment> kExperiments = [] {
     std::vector<ExperimentFile> e5;
     for (std::size_t n = 24; n <= 44; n += 4) {
         for (std::uint64_t target : {std::uint64_t{100'000}, std::uint64_t{1'000'000},
-                                      std::uint64_t{10'000'000}, std::uint64_t{100'000'000},
-                                      std::uint64_t{1'000'000'000}}) {
+                                      std::uint64_t{10'000'000}, std::uint64_t{100'000'000}}) {
             e5.push_back(target_file("n" + std::to_string(n) + "_T" + std::to_string(target) + ".txt",
                                      n, target, 5));
         }
