@@ -6,7 +6,10 @@ CONTENTS
 
     Doc\        partition_report.pdf: the report (Stages 2 and 4: the
                 algorithms, the program, the experiments and their
-                results); readme.txt: this file
+                results); readme.txt: this file; changes_from_stage2.pdf:
+                what changed since Stage 2; contributions.pdf: who did
+                what; References\: the six
+                papers and books of Section 12 of the report (PDF)
     Exe\        partition.exe: the program for Windows, statically linked
                 (no DLLs, no installation needed); readme.txt: this file
     Examples\   sample inputs, readme.txt (what each file shows) and

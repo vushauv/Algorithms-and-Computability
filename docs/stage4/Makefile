@@ -17,7 +17,9 @@ PANDOC_FLAGS := --from markdown-yaml_metadata_block-simple_tables-multiline_tabl
 	--metadata=author:"Oleh Shuptar" --metadata=author:"Rafsan Rubayet" \
 	--metadata=author:"Vasili Vushau" --metadata=author:"Zuzanna Wszołek"
 
-all: partition_report.pdf
+EXTRA := extra/changes_from_stage2.pdf extra/contributions.pdf
+
+all: partition_report.pdf $(EXTRA)
 
 # One Markdown file with the whole report, in reading order.
 partition_report.md: $(SECTIONS)
@@ -29,7 +31,12 @@ partition_report.tex: partition_report.md $(TEX)/preamble.tex $(TEX)/filters.lua
 partition_report.pdf: partition_report.md $(TEX)/preamble.tex $(TEX)/filters.lua tex/figures.tex
 	pandoc $(PANDOC_FLAGS) -o $@ $<
 
+# The two short documents that go with the report in the folder Doc of the
+# final package, in the same style, without a table of contents.
+extra/%.pdf: extra/%.md $(TEX)/preamble.tex $(TEX)/filters.lua
+	pandoc $(filter-out --toc --toc-depth=2,$(PANDOC_FLAGS)) -o $@ $<
+
 clean:
-	rm -f partition_report.md partition_report.tex partition_report.pdf
+	rm -f partition_report.md partition_report.tex partition_report.pdf $(EXTRA)
 
 .PHONY: all clean
