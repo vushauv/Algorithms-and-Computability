@@ -37,6 +37,9 @@ struct Experiment {
     std::vector<ArithmeticRun> arithmetics;
     int reps = 0;
     std::vector<Algorithm> algorithms;
+    // False when the files are not ordered by difficulty: a file over the time
+    // limit is left out and the next files are still measured.
+    bool stop_at_limit = true;
 };
 
 namespace experiments {
@@ -138,7 +141,7 @@ inline const std::vector<Experiment> kExperiments = [] {
                           std::size_t{300}, std::size_t{1000}, std::size_t{3000},
                           std::size_t{10000}, std::size_t{30000}, std::size_t{100000}}) {
         e3b.push_back(target_file("n" + std::to_string(n) + "_T10000000.txt",
-                                  n, 10'000'000, 5));
+                                  n, 10'000'000, 2));
     }
     result.push_back({"E3b", Algorithm::DynamicProgramming, std::move(e3b), kAllArithmetics, 3, {}});
 
@@ -169,6 +172,7 @@ inline const std::vector<Experiment> kExperiments = [] {
     result.push_back({"E5", Algorithm::DynamicProgramming, std::move(e5), kBoostOnly, 3, {}});
     // E5 is measured as DP and MITM; the bench runner adds the second algorithm.
     result.back().algorithms = {Algorithm::DynamicProgramming, Algorithm::MeetInTheMiddle};
+    result.back().stop_at_limit = false;
 
     std::vector<ExperimentFile> e6;
     for (std::size_t digits : {std::size_t{3}, std::size_t{10}, std::size_t{25}}) {
@@ -198,10 +202,11 @@ inline const std::vector<Experiment> kExperiments = [] {
                           std::size_t{44}, std::size_t{45}, std::size_t{50},
                           std::size_t{100}, std::size_t{200}, std::size_t{500},
                           std::size_t{1000}}) {
-        e7.push_back(random_file("random_n" + std::to_string(n) + ".txt", n, 25, 20));
-        e7.push_back(small_file("small_n" + std::to_string(n) + "_M1000.txt", n, 1000, 20));
+        e7.push_back(random_file("random_n" + std::to_string(n) + ".txt", n, 25, 5));
+        e7.push_back(small_file("small_n" + std::to_string(n) + "_M1000.txt", n, 1000, 5));
     }
     result.push_back({"E7", Algorithm::Solve, std::move(e7), kBoostOnly, 3, {}});
+    result.back().stop_at_limit = false;
 
     const std::vector<std::size_t> digits = {1, 5, 10, 19, 20, 25, 30, 36, 38,
                                               50, 100, 300, 1000, 3000, 10000};

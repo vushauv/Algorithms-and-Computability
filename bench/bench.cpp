@@ -498,7 +498,10 @@ int main(int argc, char** argv) {
             for (const ArithmeticRun& run : experiment.arithmetics) {
                 bool over_limit_seen = false;
                 for (const ExperimentFile& file : experiment.files) {
-                    if (over_limit_seen) break;
+                    if (over_limit_seen) {
+                        if (experiment.stop_at_limit) break;
+                        over_limit_seen = false;
+                    }
                     std::cout << experiment.name << " " << arithmetic_name(run.arithmetic)
                               << " " << file.name << " ... " << std::flush;
                     std::vector<Algorithm> algorithms =
