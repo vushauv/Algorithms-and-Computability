@@ -48,13 +48,13 @@ This file is a review aid. It is not part of the report and the `Makefile` does 
 
 ## 3. New files
 
-- `07_program.md`: the program (modules, input and output, build, options, tests). Written from `README.md` and `deliverable/readme.txt`; **to be checked by someone who knows the code.**
-- `08_method.md`: what is common to all experiments, once: the input families (why the exact algorithms get `trap` and `target` sets), the table of the experiments, the measurement (warm-up, runs, the 30-second limit, what a point of a graph is), the machine, and five things to keep in mind (mains and battery, warm calls, small sizes, few sets, one system).
-- `09_results.md`: for each experiment the graph of `bench/plots/`, a table of key numbers, and the observations with what follows from them. Every number is computed from `bench/results/*.tsv` (the measurements of Dec 4, 2026 on one machine). Explanations that are not measured are marked as such ("inferred, not verified", "probably", "we did not examine").
+- `07_program.md`: the program (modules, build, options). Written from `README.md` and `deliverable/readme.txt`; **to be checked by someone who knows the code.**
+- `08_method.md`: what is common to all experiments, once: the input families (why the exact algorithms get `trap` and `target` sets), the table of the experiments, the measurement (warm-up, runs, the 30-second limit, what a point of a graph is), the machine, and four things to keep in mind (warm calls, small sizes, few sets, one system).
+- `09_results.md`: for each experiment the graph of `bench/plots/` and the observations with what follows from them. Every number is computed from `bench/results/*.tsv` (the measurements of Dec 4, 2026 on one machine). Explanations that are not measured are marked as such ("inferred, not verified", "probably", "we did not examine").
 - `10_parameters.md`: the values of $N_{MITM}$, $T_{DP}$, $W_{DP}$ and $\kappa$ in the program, what the measurements support, and the proposed values.
 - `11_conclusions.md`: conclusions and the limits of the experiments.
 
-Sections 8 to 11 were shortened on Dec 4, 2026 (editing only, no number changed): sentences that restated a table, repeated examples and repeated caveats were removed; the tables and figures are unchanged.
+Sections 8 to 11 were shortened on Dec 4, 2026 (editing only, no number changed): sentences that restated a table, repeated examples and repeated caveats were removed; the figures are unchanged. Later on the same day the tables of key numbers under the figures of Section 9 were removed, and E4 and A1 to A4 were measured again with the laptop plugged in, as the other experiments were.
 - `Makefile`, `.gitignore`, `tex/figures.tex`: build of `partition_report.pdf` with the preamble and filter of Stage 2; `tex/figures.tex` sets every figure where it stands in the text (a floating figure next to a long table ran into the bottom margin).
 
 ## 4. Where the report and the program disagree
@@ -65,8 +65,7 @@ What the measurements of Dec 4, 2026 say (Sections 9.5 and 10.1): every $\kappa$
 
 ## 5. Not done
 
-- The memory of the algorithms was not measured (Section 8.3).
+- The memory of the algorithms was not measured.
 - A point of a graph is the median over the sets of a file, not the mean (Section 8.3); E7 shows the slowest set.
-- E4 and A1 to A4 were measured on battery and are not comparable in absolute time with the other experiments (Section 8.5).
-- E7 did not run dynamic programming; the step of dynamic programming at $T = 2^{23}$ is explained but the explanation is not verified (Sections 9.3 and 9.7).
+- E7 did not run dynamic programming; the step of dynamic programming at $T = 2^{23}$ is explained but the explanation is not verified (Sections 9 and 9.7).
 - The Stage 2 PDF in `docs/stage2/` was not regenerated and does not match the combined report.
