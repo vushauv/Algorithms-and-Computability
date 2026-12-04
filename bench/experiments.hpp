@@ -209,20 +209,22 @@ inline const std::vector<Experiment> kExperiments = [] {
         a1.push_back(random_file("random_d" + std::to_string(d) + ".txt", 10000, d, 5));
     result.push_back({"A1", Algorithm::KarmarkarKarp, std::move(a1), kAllArithmetics, 3, {}});
 
+    // The exact algorithms get trap sets: a random set has an odd sum half of
+    // the time and is then answered by the preliminary check, without a search.
     std::vector<ExperimentFile> a2;
     for (std::size_t d : digits)
-        a2.push_back(random_file("random_d" + std::to_string(d) + ".txt", 30, d, 5));
+        a2.push_back(trap_file("trap_d" + std::to_string(d) + ".txt", 30, d, 5));
     result.push_back({"A2", Algorithm::MeetInTheMiddle, std::move(a2), kAllArithmetics, 3, {}});
 
     std::vector<ExperimentFile> a3;
     for (std::size_t d : digits)
-        a3.push_back(random_file("random_d" + std::to_string(d) + ".txt", 20, d, 5));
+        a3.push_back(trap_file("trap_d" + std::to_string(d) + ".txt", 20, d, 5));
     result.push_back({"A3", Algorithm::BruteForce, std::move(a3), kAllArithmetics, 3, {}});
 
     std::vector<ExperimentFile> a4;
     for (std::size_t d : {std::size_t{25}, std::size_t{1000}}) {
         a4.push_back(random_file("random_d" + std::to_string(d) + "_n10000.txt", 10000, d, 5));
-        a4.push_back(random_file("random_d" + std::to_string(d) + "_n30.txt", 30, d, 5));
+        a4.push_back(trap_file("trap_d" + std::to_string(d) + "_n30.txt", 30, d, 5));
     }
     std::vector<ArithmeticRun> a4_arithmetics = {
         {Arithmetic::Native, 0},
