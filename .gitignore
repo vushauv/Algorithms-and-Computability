@@ -9,3 +9,4 @@ bench/inputs/
 deliverable/source/src/
 deliverable/source/third_party/
 .venv/
+__pycache__/
