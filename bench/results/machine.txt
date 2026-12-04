@@ -1,0 +1,38 @@
+The machine of the measurements in bench/results/*.tsv (all of Dec 4, 2026).
+The first four lines are what bench writes; the others were added by hand
+(lscpu, free -h, /etc/os-release, uname -r, g++ --version, ldd --version).
+Note: a run of bench overwrites this file with its four lines.
+
+system: Linux
+threads: 12
+compiler: 13.3.0
+date: 2026-12-04T09:57:57Z
+
+computer: one laptop for all experiments
+processor: 13th Gen Intel Core i7-1355U, 10 cores, 12 threads
+           2 performance cores (2 threads each, up to 5.0 GHz)
+           8 efficient cores (1 thread each, up to 3.7 GHz)
+caches: L1d 48 KiB and L2 1.3 MiB per core (352 KiB and 6.5 MiB in all),
+        L3 12 MiB, shared
+memory: 15 GiB (MemTotal 16025444 kB), swap 2 GiB
+system: Ubuntu 24.04.5 LTS, kernel 7.0.0-42-generic, glibc 2.39
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+flags: -std=c++20 -O2 -Wall -Wextra -Wpedantic
+threads used: 1 (the program is single-threaded; bench is not pinned to a core)
+
+power (the time of the same call is 1.6 to 1.9 times longer on battery):
+  on mains:   E6, E3b, E3a, E1, E2, E7, E5   (07:06 to 08:13 UTC)
+  on battery: A1, A2, A3, A4, E4             (09:39 to 09:57 UTC)
+  Same workload in both groups, library arithmetic (boost):
+    brute force, n = 20, 25 digits:        E1 5.4 ms,  A3 8.7 ms
+    meet in the middle, n = 30, 25 digits: E2 7.9 ms,  A2 14.7 ms
+  So absolute times are comparable within a group, not between the groups.
+
+commits in the headers of the result files:
+  E6: 3780993    E3a, E3b: 4222111    the others: 10fd99e
+  Between these commits src/ did not change. bench/bench.cpp changed only in
+  the time limit (300 s to 30 s, a file over it is left out whole) and
+  bench/experiments.hpp in the number of sets of E1, E2, E3b and E7, in the
+  targets of E5 and in the rule that E5 and E7 go on after a file over the
+  limit. Every result file has the settings of its experiment as they are in
+  bench/experiments.hpp now (checked against the rows of the files).

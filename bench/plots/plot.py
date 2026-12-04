@@ -93,12 +93,15 @@ def dp_against_n():
     """E3b: dynamic programming against n at a fixed T, with the fit a + b * n.
 
     The tables are allocated and cleared whatever n is, hence the constant a.
-    The fit uses n >= 20 only: with fewer numbers few sums are reachable and
-    the first-reach table is hardly written, so those calls are faster than
-    the line (each sum is written once, the "+ T" of the bound).
-    The sets of a file have targets between 0.7 and 1.4 times 10^7, so the
-    point is the median over the sets, not the slowest one. n = 2 is left out:
-    one of its two numbers is above T and the answer is NO before any table.
+    The sets of a file have targets between 0.7 and 1.4 times 10^7, and the
+    time has a step at T = 2^23 (about 8.4 * 10^6), where the first-reach
+    table of 4T bytes reaches 32 MiB: a set just above it takes 10 to 18 ms
+    longer than one just below (n = 5: 2 ms at T = 6.9 * 10^6, 15 ms at
+    T = 10.8 * 10^6). A file has 2 sets, so the points at n = 5 and n = 10
+    are the median of one set on each side of the step and lie below the
+    line; hence the fit uses n >= 20 only. Most of a (about 19 ms) is paid
+    above the step. n = 2 is left out: one of its two numbers is above T and
+    the answer is NO before any table.
     """
     df = load("E3b")
     df = df[df.n >= 5]
