@@ -4,15 +4,13 @@
 #   make test      build and run the tests (at most 90 s once built; tests/README.md)
 #   make test-quick   the tests without the slow checks (about 15 s once built)
 #   make windows   static Windows executable, build/windows/partition.exe
-#   make deliverable   the same, copied to deliverable/partition.exe (not committed),
-#                  and the sources copied to deliverable/source/ (deliverable-source)
-#   make deliverable-source   only the sources: src/ and third_party/ copied to
-#                  deliverable/source/, next to its own Makefile (kept by hand)
+#   make deliverable   the same, copied to deliverable/partition.exe (not committed)
 #   make deliverable-final   the final package, deliverable_final/ rebuilt from
 #                  scratch: Doc/ (report PDF, readme), Exe/ (partition.exe),
 #                  Examples/, Source/ (sources, Makefile, bench/ with the
 #                  measurements and graphs); the folders of the course's
-#                  final submission (raw_regulations/email_final_submission.txt)
+#                  final submission (raw_regulations/email_final_submission.txt);
+#                  the folder is committed
 #   make clean     remove build/
 #
 # The README lists the same compiler commands for building without make.
@@ -29,7 +27,6 @@ PROGRAM  = $(BUILD)/partition
 TESTS    = $(BUILD)/run_tests
 WINDOWS  = build/windows/partition.exe
 DELIVERABLE = deliverable/partition.exe
-DELIVERABLE_SOURCE = deliverable/source
 
 MAIN_SRC = src/main.cpp
 LIB_SRC  = $(filter-out $(MAIN_SRC),$(wildcard src/*.cpp src/algorithms/*.cpp))
@@ -39,7 +36,7 @@ LIB_OBJ  = $(LIB_SRC:%.cpp=$(BUILD)/%.o)
 MAIN_OBJ = $(MAIN_SRC:%.cpp=$(BUILD)/%.o)
 TEST_OBJ = $(TEST_SRC:%.cpp=$(BUILD)/%.o)
 
-.PHONY: all test test-quick windows deliverable deliverable-source deliverable-final bench-build bench bench-windows generate-experiment bench-experiment bench-experiment-windows clean
+.PHONY: all test test-quick windows deliverable deliverable-final bench-build bench bench-windows generate-experiment bench-experiment bench-experiment-windows clean
 
 ifeq ($(OS),Windows_NT)
 MKDIR = powershell -NoProfile -Command "New-Item -ItemType Directory -Force '$(subst /,\,$1)' | Out-Null"
@@ -123,16 +120,11 @@ windows:
 	mkdir -p build/windows
 	$(MINGW) $(CXXFLAGS) -static -s $(INCLUDES) $(MAIN_SRC) $(LIB_SRC) -o $(WINDOWS)
 
-deliverable: windows deliverable-source
+deliverable: windows
 	cp $(WINDOWS) $(DELIVERABLE)
 
-# Removed first, so that a file deleted from src/ does not stay in the copy.
-deliverable-source:
-	rm -rf $(DELIVERABLE_SOURCE)/src $(DELIVERABLE_SOURCE)/third_party
-	cp -R src third_party $(DELIVERABLE_SOURCE)/
-
 # The final package, copied from the committed pieces (nothing in it is
-# edited by hand): the readme and the source Makefile live in deliverable/,
+# edited by hand): the readme and the Makefile of Source/ (source.mk) live in deliverable/,
 # the report is the PDF built in docs/stage4/. Generated inputs, results
 # files of the examples and build output are left out.
 FINAL = deliverable_final
@@ -145,7 +137,7 @@ deliverable-final: windows
 	cp $(WINDOWS) deliverable/readme.txt $(FINAL)/Exe/
 	cp -R deliverable/examples/. $(FINAL)/Examples/
 	find $(FINAL)/Examples -name '*_output.txt' -delete
-	cp deliverable/source/Makefile $(FINAL)/Source/
+	cp deliverable/source.mk $(FINAL)/Source/Makefile
 	cp -R src third_party $(FINAL)/Source/
 	cp bench/README.md bench/*.cpp bench/*.hpp $(FINAL)/Source/bench/
 	cp bench/results/*.tsv bench/results/machine.txt $(FINAL)/Source/bench/results/

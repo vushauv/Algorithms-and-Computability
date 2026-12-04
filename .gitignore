@@ -4,12 +4,8 @@ bench/inputs/
 # is kept.
 *_output.txt
 !raw_regulations/AaClab_output.txt
-# Copies made by make deliverable-source; only deliverable/source/Makefile is
-# committed.
-deliverable/source/src/
-deliverable/source/third_party/
 .venv/
 __pycache__/
-# Built by make deliverable and make deliverable-final; not committed.
+# Built by make deliverable; not committed. The final package
+# deliverable_final/ (make deliverable-final) is committed.
 deliverable/partition.exe
-deliverable_final/
