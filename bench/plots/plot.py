@@ -83,6 +83,9 @@ def dp_against_n():
     """E3b: dynamic programming against n at a fixed T, with the fit a + b * n.
 
     The tables are allocated and cleared whatever n is, hence the constant a.
+    The fit uses n >= 20 only: with fewer numbers few sums are reachable and
+    the first-reach table is hardly written, so those calls are faster than
+    the line (each sum is written once, the "+ T" of the bound).
     The sets of a file have targets between 0.7 and 1.4 times 10^7, so the
     point is the median over the sets, not the slowest one. n = 2 is left out:
     one of its two numbers is above T and the answer is NO before any table.
@@ -94,12 +97,13 @@ def dp_against_n():
     for arithmetic, part in df.groupby("arithmetic"):
         time = part.groupby(["n", "set"]).time_s.median().groupby("n").median()
         ax.plot(time.index, time.values, marker="o", ms=3, label=arithmetic)
-        points += list(time.items())
+        points += [(n, t) for n, t in time.items() if n >= 20]
     # Least squares on the relative error, so that the small n count too.
     n, t = np.array(points, dtype=float).T
     (a, b), *_ = np.linalg.lstsq(np.column_stack([1 / t, n / t]), np.ones_like(t), rcond=None)
-    xs = np.array(sorted(df.n.unique()), dtype=float)
-    ax.plot(xs, a + b * xs, "k--", lw=1, label=f"a + b · n, a = {a * 1e3:.0f} ms, b = {b * 1e3:.2f} ms")
+    xs = np.array(sorted(v for v in df.n.unique() if v >= 20), dtype=float)
+    ax.plot(xs, a + b * xs, "k--", lw=1,
+            label=f"a + b · n for n ≥ 20, a = {a * 1e3:.0f} ms, b = {b * 1e3:.2f} ms")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("n")
