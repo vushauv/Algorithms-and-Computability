@@ -9,7 +9,9 @@ University lab project (Algorithms and Computability, fall 2026): the **partitio
 
 ## Where we are
 
-**Stage 3 (implementation and sample inputs), due Nov 20, 2026, with a live demo on lab machines that have no compiler.** We are **writing the code** of the algorithms specified in the Stage 2 report, from scratch from the report, in three PRs into `dev` (plan and steps in `task.md` section 3). The PRs are stacked: PR 1 (steps 1 to 4: build, `number`, `input`, `output`/`cli`/`main`) on `feature/stage3-reading`, PR 2 (steps 5 to 8, the algorithms) on `feature/stage3-algorithms`, PR 3 (steps 9 and 10: `SOLVE`, `--algorithm`, `deliverable/examples/`, `deliverable/partition.exe`) on `feature/stage3-program`. `make deliverable` rebuilds the committed Windows executable in `deliverable/` and copies `src/` and `third_party/` to `deliverable/source/` (`make deliverable-source` does only the copy; with `readme.txt` and `examples/`, the folder handed over for the demo); rerun it and commit the `.exe` after any code change before the demo; the copies in `deliverable/source/` are ignored by git (only its `Makefile` is committed), never edit them by hand. Build with `make`, C++20; decisions, including the code layout and the command line, are in `task.md` section 6.
+**Stage 4 (empirical tests and the report on them), due Dec 4, 2026; everything is delivered with it: documentation, program, sources and examples.** The combined report is in `docs/stage4/` (see below). The benchmarks are in `bench/` (`generate` and `bench`, `make bench`; `bench/README.md`), the measurements in `bench/results/*.tsv` with the machines in `machine.txt`, and the graphs in `bench/plots/` (`plot.py` only draws the committed data). Still open (`task.md` section 6): Section 10 of the report proposes $\kappa = 100$ and $W_{DP} = 10^{11}$ while the program uses 32 and $10^{12}$; Section 7 (the program) is not yet checked against the code; the package to hand in is not assembled.
+
+Stage 3 (the program) was delivered and demonstrated on Nov 20, 2026; the code follows the Stage 2 report (rules below). `make deliverable` builds the static Windows executable `deliverable/partition.exe` and copies `src/` and `third_party/` to `deliverable/source/` (`make deliverable-source` does only the copy; with `readme.txt` and `examples/`, the folder to hand over). **The executable and the Stage 3 zip are not committed since Dec 4, 2026**; run `make deliverable` before handing the folder over. The copies in `deliverable/source/` are ignored by git (only its `Makefile` is committed), never edit them by hand. Build with `make`, C++20; decisions, including the code layout and the command line, are in `task.md` section 6.
 
 Stage 2 is finished: the report and its PDF are in `docs/stage2/` on `dev`.
 
@@ -40,7 +42,7 @@ The report is split into one file per section in `docs/stage2/`, numbered in rea
 
 **All sections (1 to 7) are reviewed and frozen. Do not edit them unless asked.** If the implementation shows that the report is wrong, tell the user; fixes go in Stage 4.
 
-**The Stage 4 report is a combined document in `docs/stage4/`** (branch `docs/stage4-report`): edited copies of Sections 1 to 6 of Stage 2, new Sections 7 to 11 (program, method, results, parameters, conclusions) and the references as Section 12. Build it with `make` in `docs/stage4/` (it reuses `docs/stage2/tex/`). `docs/stage2/` stays unchanged. To see what changed compared with Stage 2 and why, read `docs/stage4/CHANGES_FROM_STAGE2.md`: it lists every difference and the reason. It helps a reviewer find the changed places quickly, and it is the base for documenting the changes to the lecturer. Keep it up to date: if you change a file in `docs/stage4/` that has a Stage 2 original, update its entry in the same commit.
+**The Stage 4 report is a combined document in `docs/stage4/`** (on `dev` since Dec 4, 2026, PR #53): edited copies of Sections 1 to 6 of Stage 2, new Sections 7 to 11 (program, method, results, parameters, conclusions) and the references as Section 12. Build it with `make` in `docs/stage4/` (it reuses `docs/stage2/tex/`). `docs/stage2/` stays unchanged. To see what changed compared with Stage 2 and why, read `docs/stage4/CHANGES_FROM_STAGE2.md`: it lists every difference and the reason. It helps a reviewer find the changed places quickly, and it is the base for documenting the changes to the lecturer. Keep it up to date: if you change a file in `docs/stage4/` that has a Stage 2 original, update its entry in the same commit.
 
 ### Review workflow (since Oct 29, 2026, for documents and code)
 
@@ -65,8 +67,8 @@ The files in `docs/stage2/` form a **mathematical report in the style of a paper
 
 ## How to work here
 
-- This is the implementation phase: write code when asked, in small reviewable steps (one module or algorithm per PR into `dev`). Don't change the report in `docs/stage2/` unless asked.
-- The Stage 3 deliverable is a program that builds on Linux and Windows, a prebuilt static Windows executable for the demo, and sample inputs.
+- This is the phase of the experiments and the final report: change code or the report in `docs/stage4/` when asked, in small reviewable steps (one concern per PR into `dev`). Don't change the report in `docs/stage2/` unless asked.
+- The Stage 4 deliverable is the whole package: the report as a PDF, the program that builds on Linux and Windows with its static Windows executable, the sources, the sample inputs and the measurements.
 - Any exact exponential algorithm needs a polynomial-time approximation next to it.
 - Inputs are multisets with numbers of about 25 digits and possibly much longer, so handle duplicates and respect the input constraints in `task.md` section 7 (the 128-bit limits only with `--arithmetic native`).
 - Cite sources with a short justification. Don't invent references; say so if one can't be verified.

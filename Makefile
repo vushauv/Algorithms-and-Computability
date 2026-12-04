@@ -4,7 +4,7 @@
 #   make test      build and run the tests (at most 90 s once built; tests/README.md)
 #   make test-quick   the tests without the slow checks (about 15 s once built)
 #   make windows   static Windows executable, build/windows/partition.exe
-#   make deliverable   the same, copied to deliverable/partition.exe (committed for the demo),
+#   make deliverable   the same, copied to deliverable/partition.exe (not committed),
 #                  and the sources copied to deliverable/source/ (deliverable-source)
 #   make deliverable-source   only the sources: src/ and third_party/ copied to
 #                  deliverable/source/, next to its own Makefile (kept by hand)
