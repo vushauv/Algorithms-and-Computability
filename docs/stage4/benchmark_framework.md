@@ -319,11 +319,9 @@ bench.exe           # reads inputs\, writes results\
 - One machine for all final data, plugged in, nothing else running; it is
   described in `results/machine.txt`.
 - The same commit for all data; it is in every result file.
-- The data of Dec 4, 2026 keep the first rule and not the other two: A1 to
-  A4 and E4 were measured on battery, where the times are 1.6 to 1.9 times
-  longer, and the files name three commits, between which `src/` did not
-  change (details in `bench/results/machine.txt`). The report compares
-  absolute times only within the two groups.
+- The data of Dec 4, 2026 keep the first rule and not the second: the files
+  name several commits, between which `src/` did not change (details in
+  `bench/results/machine.txt`).
 - Any single file can be rerun with the program:
   `partition --algorithm mitm --arithmetic own --base 10 inputs/E2/trap_n30.txt`.
 

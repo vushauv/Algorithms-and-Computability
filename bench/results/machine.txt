@@ -6,7 +6,7 @@ Note: a run of bench overwrites this file with its four lines.
 system: Linux
 threads: 12
 compiler: 13.3.0
-date: 2026-12-04T09:57:57Z
+date: 2026-12-04T12:33:59Z
 
 computer: one laptop for all experiments
 processor: 13th Gen Intel Core i7-1355U, 10 cores, 12 threads
@@ -20,16 +20,14 @@ compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 flags: -std=c++20 -O2 -Wall -Wextra -Wpedantic
 threads used: 1 (the program is single-threaded; bench is not pinned to a core)
 
-power (the time of the same call is 1.6 to 1.9 times longer on battery):
-  on mains:   E6, E3b, E3a, E1, E2, E7, E5   (07:06 to 08:13 UTC)
-  on battery: A1, A2, A3, A4, E4             (09:39 to 09:57 UTC)
-  Same workload in both groups, library arithmetic (boost):
-    brute force, n = 20, 25 digits:        E1 5.4 ms,  A3 8.7 ms
-    meet in the middle, n = 30, 25 digits: E2 7.9 ms,  A2 14.7 ms
-  So absolute times are comparable within a group, not between the groups.
+power: all experiments ran with the laptop plugged in
+  E6, E3b, E3a, E1, E2, E7, E5: 07:06 to 08:13 UTC
+  A2, A3, A4, E4, A1:           12:22 to 12:38 UTC (measured again; the first
+                                run of these five was on battery)
 
 commits in the headers of the result files:
-  E6: 3780993    E3a, E3b: 4222111    the others: 10fd99e
+  E6: 3780993    E3a, E3b: 4222111    E1, E2, E5, E7: 10fd99e
+  A1 to A4, E4: 36eccc3
   Between these commits src/ did not change. bench/bench.cpp changed only in
   the time limit (300 s to 30 s, a file over it is left out whole) and
   bench/experiments.hpp in the number of sets of E1, E2, E3b and E7, in the

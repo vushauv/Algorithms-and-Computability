@@ -63,7 +63,6 @@ file).
 threads, compiler, date); the rest of that file is written by hand, so keep
 a copy before a new run.
 
-The committed data were measured on Dec 4, 2026 on one laptop. Not all of
-the rules above were kept: A1 to A4 and E4 ran on battery, where the times
-are 1.6 to 1.9 times longer than on mains, and the files name three commits
-(`src/` is the same in all). `bench/results/machine.txt` has the details.
+The committed data were measured on Dec 4, 2026 on one laptop, plugged in.
+The files name several commits (`src/` is the same in all).
+`bench/results/machine.txt` has the details.
