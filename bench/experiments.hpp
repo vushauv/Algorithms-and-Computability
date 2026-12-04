@@ -108,7 +108,6 @@ inline const std::vector<Experiment> kExperiments = [] {
     std::vector<ExperimentFile> e1;
     for (std::size_t n : bf_sizes) {
         e1.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 10));
-        e1.push_back(random_file("random_n" + std::to_string(n) + ".txt", n, 25, 10));
     }
     result.push_back({"E1", Algorithm::BruteForce, std::move(e1), kAllArithmetics, 3, {}});
 
@@ -117,7 +116,6 @@ inline const std::vector<Experiment> kExperiments = [] {
     std::vector<ExperimentFile> e2;
     for (std::size_t n : mitm_sizes) {
         e2.push_back(trap_file("trap_n" + std::to_string(n) + ".txt", n, 25, 10));
-        e2.push_back(random_file("random_n" + std::to_string(n) + ".txt", n, 25, 10));
     }
     result.push_back({"E2", Algorithm::MeetInTheMiddle, std::move(e2), kAllArithmetics, 3, {}});
 

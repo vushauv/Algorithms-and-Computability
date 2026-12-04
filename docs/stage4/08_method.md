@@ -34,8 +34,8 @@ $I$ is the number of sets in a file and $R$ the number of runs of each set. "All
 
 | | Algorithm | Sets | Varied | Arithmetics | $I \times R$ |
 | --- | --- | --- | --- | --- | --- |
-| E1 | brute force | `trap`, `random`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 34$ | all three | $10 \times 3$ |
-| E2 | meet in the middle | `trap`, `random`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 50$ | all three | $10 \times 3$ |
+| E1 | brute force | `trap`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 34$ | all three | $10 \times 3$ |
+| E2 | meet in the middle | `trap`, $D = 25$ | $n = 2, \dots, 12, 14, \dots, 50$ | all three | $10 \times 3$ |
 | E3a | dynamic programming | `target`, $n = 100$ | $T = 10^3$ to $10^9$ in steps of $\sqrt{10}$ | all three | $5 \times 3$ |
 | E3b | dynamic programming | `target`, $T \approx 10^7$ | $n = 2$ to $10^5$ | all three | $5 \times 3$ |
 | E4 | Karmarkar-Karp | `random`, $D = 25$ | $n = 2$ to $10^6$ | all three | $20 \times 3$ |

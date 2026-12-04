@@ -239,8 +239,8 @@ $I$ is the number of sets per file, $R$ the runs per set. "All three" means
 
 | Id | Algorithm | Files (family) | Sizes | Arithmetics | $I$ × $R$ |
 | --- | --- | --- | --- | --- | --- |
-| E1 | `bf` | `trap`, `random`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 34$ | all three | 10 × 3 |
-| E2 | `mitm` | `trap`, `random`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 50$ | all three | 10 × 3 |
+| E1 | `bf` | `trap`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 34$ | all three | 10 × 3 |
+| E2 | `mitm` | `trap`, $D = 25$ | $n = 2, 3, \ldots, 12, 14, \ldots, 50$ | all three | 10 × 3 |
 | E3a | `dp` | `target`, $n = 100$ | $T = 10^3, 10^{3.5}, \ldots, 10^9$ | all three | 5 × 3 |
 | E3b | `dp` | `target`, $T = 10^7$ | $n = 2, 5, 10, 20, 50, 100, 300, 1000, 3000, 10^4, 3 \cdot 10^4, 10^5$ | all three | 5 × 3 |
 | E4 | `kk` | `random`, $D = 25$ | $n = 2, 3, \ldots, 10, 15, 20, 30, 50, 75, 100, 150, 200, 300, 500, 10^3, 3 \cdot 10^3, \ldots, 10^6$ | all three | 20 × 3 |
