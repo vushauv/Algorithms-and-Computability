@@ -8,3 +8,4 @@ bench/inputs/
 # committed.
 deliverable/source/src/
 deliverable/source/third_party/
+.venv/
