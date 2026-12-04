@@ -100,7 +100,8 @@ The sample inputs and their expected results are described in
 
 The final package of Stage 4 is assembled by `make deliverable-final`, which
 rebuilds `deliverable_final/` from scratch with the folders `Doc`, `Exe`,
-`Examples` and `Source`.
+`Examples` and `Source`; `Doc/References` holds the PDF copies of the cited
+papers, taken from `docs/references/`.
 
 ## Stage 4: experiments and report
 

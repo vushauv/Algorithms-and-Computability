@@ -6,7 +6,8 @@
 #   make windows   static Windows executable, build/windows/partition.exe
 #   make deliverable   the same, copied to deliverable/partition.exe (not committed)
 #   make deliverable-final   the final package, deliverable_final/ rebuilt from
-#                  scratch: Doc/ (report PDF, readme), Exe/ (partition.exe),
+#                  scratch: Doc/ (report PDF, readme, References/ with the
+#                  cited papers), Exe/ (partition.exe),
 #                  Examples/, Source/ (sources, Makefile, bench/ with the
 #                  measurements and graphs); the folders of the course's
 #                  final submission (raw_regulations/email_final_submission.txt);
@@ -125,15 +126,17 @@ deliverable: windows
 
 # The final package, copied from the committed pieces (nothing in it is
 # edited by hand): the readme and the Makefile of Source/ (source.mk) live in deliverable/,
-# the report is the PDF built in docs/stage4/. Generated inputs, results
+# the report is the PDF built in docs/stage4/, the cited papers are those of
+# docs/references/. Generated inputs, results
 # files of the examples and build output are left out.
 FINAL = deliverable_final
 REPORT_PDF = docs/stage4/partition_report.pdf
 
 deliverable-final: windows
 	rm -rf $(FINAL)
-	mkdir -p $(FINAL)/Doc $(FINAL)/Exe $(FINAL)/Examples $(FINAL)/Source/bench/results $(FINAL)/Source/bench/plots
-	cp $(REPORT_PDF) deliverable/readme.txt $(FINAL)/Doc/
+	mkdir -p $(FINAL)/Doc/References $(FINAL)/Exe $(FINAL)/Examples $(FINAL)/Source/bench/results $(FINAL)/Source/bench/plots
+	cp $(REPORT_PDF) deliverable/readme.txt docs/stage4/extra/changes_from_stage2.pdf docs/stage4/extra/contributions.pdf $(FINAL)/Doc/
+	cp docs/references/*.pdf $(FINAL)/Doc/References/
 	cp $(WINDOWS) deliverable/readme.txt $(FINAL)/Exe/
 	cp -R deliverable/examples/. $(FINAL)/Examples/
 	find $(FINAL)/Examples -name '*_output.txt' -delete
